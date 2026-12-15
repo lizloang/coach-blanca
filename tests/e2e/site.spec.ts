@@ -14,7 +14,7 @@ test.describe("home", () => {
   test("has exactly one featured plan with three plans total", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#planes article")).toHaveCount(3);
-    await expect(page.getByText("El más popular")).toHaveCount(1);
+    await expect(page.locator("#planes article[data-featured]")).toHaveCount(1);
   });
 
   test("has no horizontal scroll", async ({ page }) => {

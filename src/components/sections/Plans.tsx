@@ -57,18 +57,14 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
             return (
               <article
                 key={plan.id}
+                data-featured={dark || undefined}
                 className={`relative flex flex-col rounded-[14px] text-center lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0 ${
                   dark
                     ? "order-first bg-ink text-white lg:order-none"
                     : "bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,.05)] ring-1 ring-[#e4e4e4]"
                 }`}
               >
-                {dark && (
-                  <p className="absolute top-4 left-1/2 -translate-x-1/2 rounded-full border border-brand/60 px-3 py-0.5 text-[12px] font-bold whitespace-nowrap text-brand">
-                    El más popular
-                  </p>
-                )}
-                <div className="flex flex-col items-center gap-2 px-7 pt-14">
+                <div className="flex flex-col items-center gap-2 px-7 pt-9">
                   <span
                     className={`mb-1 grid size-12 place-items-center rounded-full ${
                       dark ? "bg-brand text-ink" : "bg-ink text-brand"
