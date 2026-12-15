@@ -66,3 +66,14 @@
     @apply border-white hover:border-brand hover:text-brand;
   }
 }
+
+/* Hero photo fade into the background (see Hero.tsx for the gradients). */
+.hero-photo {
+  mask-image: var(--mask-mobile);
+}
+@media (min-width: 64rem) {
+  .hero-photo {
+    mask-image: var(--mask-desktop);
+    mask-composite: intersect;
+  }
+}
