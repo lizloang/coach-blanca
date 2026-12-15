@@ -2,44 +2,52 @@ import type { SiteSettings } from "@/lib/types";
 import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 import { leadMessage, whatsappLink } from "@/lib/whatsapp";
 
-const card =
-  "flex flex-col gap-2.5 rounded-[18px] border border-line bg-graphite p-7 no-underline transition-colors hover:border-brand";
+/** One contact channel in the horizontal strip: name, short text and a button. */
+const channel =
+  "flex flex-col items-start gap-3 border-t border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10";
 
 export function Contact({ settings, context }: { settings: SiteSettings; context?: string }) {
   const text = settings.sections.contact;
   return (
     <section id="platiquemos" className="band">
-      <div className="container-site">
-        <h2 className="h-section">
-          {text.title}
-          {text.highlight && <span className="text-brand"> {text.highlight}</span>}
-        </h2>
-        {text.intro && <p className="lead">{text.intro}</p>}
-        <div className="mt-7.5 grid gap-4.5 md:grid-cols-2">
+      <div className="container-site grid gap-10 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start lg:gap-10">
+        <div>
+          <h2 className="h-section">
+            {text.title}
+            {text.highlight && <span className="text-brand"> {text.highlight}</span>}
+          </h2>
+          {text.intro && <p className="lead">{text.intro}</p>}
+        </div>
+        <div className={channel}>
+          <h3 className="flex items-center gap-3 text-[19px] font-bold">
+            <WhatsAppIcon className="size-7 text-whatsapp" />
+            WhatsApp
+          </h3>
+          <p className="text-soft">{text.whatsappText}</p>
           <a
-            className={card}
+            className="btn btn-brand mt-2"
             href={whatsappLink(settings.whatsappNumber, leadMessage(context))}
             target="_blank"
             rel="noopener noreferrer"
             data-cta="whatsapp"
           >
-            <WhatsAppIcon className="size-10 text-whatsapp" />
-            <h3 className="text-[19px] font-bold">WhatsApp</h3>
-            <p className="flex-1 text-soft">{text.whatsappText}</p>
-            <span className="text-[15px] font-bold text-brand">Enviar mensaje</span>
+            Enviar mensaje
           </a>
+        </div>
+        <div className={channel}>
+          <h3 className="flex items-center gap-3 text-[19px] font-bold">
+            <InstagramIcon className="size-7 text-pink" />
+            Instagram
+          </h3>
+          <p className="text-soft">{text.instagramText}</p>
           <a
-            className={card}
+            className="btn btn-ghost mt-2"
             href={`https://www.instagram.com/${settings.instagramHandle}/`}
             target="_blank"
             rel="noopener noreferrer"
             data-cta="instagram"
           >
-            <InstagramIcon className="size-10 text-pink" />
-            <h3 className="text-[19px] font-bold">Instagram</h3>
-            <p className="-mt-1.5 text-sm font-semibold text-pink">@{settings.instagramHandle}</p>
-            <p className="flex-1 text-soft">{text.instagramText}</p>
-            <span className="text-[15px] font-bold text-brand">Ver perfil</span>
+            Ver @{settings.instagramHandle}
           </a>
         </div>
       </div>
