@@ -67,7 +67,7 @@ export type Step = {
 
 export type SiteSettings = {
   name: string;
-  /** International format without "+" or spaces, e.g. 5218112345678. */
+  /** International format without "+" or spaces, e.g. 528117515056. */
   whatsappNumber: string;
   whatsappDisplay: string;
   instagramHandle: string;
