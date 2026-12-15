@@ -13,10 +13,9 @@ export function Zones({
   current?: string;
 }) {
   const items = municipalities.filter((m) => m.slug !== current);
-  const groups = [
-    { title: "En persona y en línea", items: items.filter((m) => m.inPerson) },
-    { title: "En línea", items: items.filter((m) => !m.inPerson) },
-  ].filter((g) => g.items.length > 0);
+  const inPerson = items.filter((m) => m.inPerson);
+  const onlineOnly = items.filter((m) => !m.inPerson);
+  const link = "underline decoration-[#555] underline-offset-4 hover:text-brand hover:decoration-brand";
   return (
     <section id="zonas" className="band bg-graphite">
       <div className="container-site">
@@ -25,16 +24,16 @@ export function Zones({
           <span className="text-brand">{current ? "otros municipios" : section.highlight}</span>
         </h2>
         {section.intro && <p className="lead">{section.intro}</p>}
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {groups.map((g) => (
-            <div key={g.title}>
-              <h3 className="mb-3 text-[17px] font-bold text-brand">{g.title}</h3>
+        <div className="mt-8 grid gap-10 md:grid-cols-2">
+          {inPerson.length > 0 && (
+            <div>
+              <h3 className="mb-3 text-[17px] font-bold text-brand">Presencial</h3>
               <ul className="grid gap-x-6 sm:grid-cols-2">
-                {g.items.map((m) => (
+                {inPerson.map((m) => (
                   <li key={m.slug}>
                     <Link
                       href={municipalityPath(m.slug)}
-                      className="inline-flex min-h-11 items-center underline decoration-[#555] underline-offset-4 hover:text-brand hover:decoration-brand"
+                      className={`inline-flex min-h-11 items-center ${link}`}
                     >
                       {m.name}
                     </Link>
@@ -42,7 +41,24 @@ export function Zones({
                 ))}
               </ul>
             </div>
-          ))}
+          )}
+          <div>
+            <h3 className="mb-3 text-[17px] font-bold text-brand">En línea</h3>
+            <p className="text-[19px] font-bold">Desde cualquier parte de México.</p>
+            {onlineOnly.length > 0 && (
+              <p className="mt-3 leading-8 text-soft">
+                Incluye{" "}
+                {onlineOnly.map((m, i) => (
+                  <span key={m.slug}>
+                    <Link href={municipalityPath(m.slug)} className={link}>
+                      {m.shortName}
+                    </Link>
+                    {i < onlineOnly.length - 2 ? ", " : i === onlineOnly.length - 2 ? " y " : "."}
+                  </span>
+                ))}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
