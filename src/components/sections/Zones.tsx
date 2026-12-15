@@ -47,15 +47,16 @@ export function Zones({
             <p className="text-[19px] font-bold">Desde cualquier parte de México.</p>
             {onlineOnly.length > 0 && (
               <p className="mt-3 leading-8 text-soft">
-                Incluye{" "}
+                Si vives en{" "}
                 {onlineOnly.map((m, i) => (
                   <span key={m.slug}>
                     <Link href={municipalityPath(m.slug)} className={link}>
                       {m.shortName}
                     </Link>
-                    {i < onlineOnly.length - 2 ? ", " : i === onlineOnly.length - 2 ? " y " : "."}
+                    {i < onlineOnly.length - 2 ? ", " : i === onlineOnly.length - 2 ? " o " : ""}
                   </span>
                 ))}
+                , entrenamos en línea.
               </p>
             )}
           </div>
