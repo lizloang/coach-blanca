@@ -44,55 +44,78 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
           </h2>
           {(lead ?? section.intro) && <p className="lead mx-auto text-[#444]">{lead ?? section.intro}</p>}
         </div>
+        {/* On desktop each card spans 5 rows of a shared subgrid, so icons, prices,
+            separators and buttons line up and every card takes the tallest height. */}
         <div
-          className={`mx-auto mt-12 grid max-w-[460px] items-start gap-6 lg:max-w-none ${
+          className={`mx-auto mt-12 grid max-w-[460px] gap-6 lg:max-w-none lg:gap-x-6 lg:gap-y-0 ${
             ordered.length === 2 ? "lg:mx-auto lg:max-w-[820px] lg:grid-cols-2" : "lg:grid-cols-3"
-          } ${ordered.some((p) => p.featured) ? "lg:pt-10" : ""}`}
+          }`}
         >
           {ordered.map((plan) => {
             const Icon = iconFor(plan);
+            const dark = Boolean(plan.featured);
             return (
               <article
                 key={plan.id}
-                className={`relative flex flex-col rounded-[14px] bg-white text-center ${
-                  plan.featured
-                    ? "order-first mt-10 shadow-[0_18px_40px_-18px_rgba(0,0,0,.35)] ring-2 ring-ink lg:order-none lg:-mt-10"
-                    : "shadow-[0_2px_14px_rgba(0,0,0,.07)] ring-1 ring-[#e6e6e6]"
+                className={`relative flex flex-col rounded-[14px] text-center lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0 ${
+                  dark
+                    ? "order-first bg-ink text-white lg:order-none"
+                    : "bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,.05)] ring-1 ring-[#e4e4e4]"
                 }`}
               >
-                {plan.featured && (
-                  <p className="absolute inset-x-[-2px] bottom-full rounded-t-[14px] bg-ink py-2.5 text-sm font-bold text-brand">
+                {dark && (
+                  <p className="absolute top-4 left-1/2 -translate-x-1/2 rounded-full border border-brand/60 px-3 py-0.5 text-[12px] font-bold whitespace-nowrap text-brand">
                     El más popular
                   </p>
                 )}
-                <div className="flex flex-col items-center gap-2 px-7 pt-9 pb-7">
+                <div className="flex flex-col items-center gap-2 px-7 pt-14">
                   <span
                     className={`mb-1 grid size-12 place-items-center rounded-full ${
-                      plan.featured ? "bg-brand text-ink" : "bg-ink text-brand"
+                      dark ? "bg-brand text-ink" : "bg-ink text-brand"
                     }`}
                   >
                     <Icon />
                   </span>
                   <h3 className="text-[19px] leading-tight font-bold">{plan.name}</h3>
-                  <span className="text-sm font-semibold text-[#555]">{plan.modality}</span>
-                  <p className="mt-4 text-[48px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
+                  <span className={`text-sm font-semibold ${dark ? "text-soft" : "text-[#555]"}`}>
+                    {plan.modality}
+                  </span>
+                </div>
+                <div className="flex flex-col items-center gap-2 px-7 pt-6">
+                  <p className="text-[48px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
                     {formatPrice(plan.price)}
-                    <small className="ml-1 text-sm font-medium tracking-normal text-[#666]">
+                    <small
+                      className={`ml-1 text-sm font-medium tracking-normal ${dark ? "text-soft" : "text-[#666]"}`}
+                    >
                       {plan.unit}
                     </small>
                   </p>
-                  {plan.altPrice && <p className="text-sm font-semibold text-[#333]">{plan.altPrice}</p>}
-                  {plan.description && <p className="mt-3 text-[15px] text-[#444]">{plan.description}</p>}
+                  {plan.altPrice && (
+                    <p className={`text-sm font-semibold ${dark ? "text-soft" : "text-[#333]"}`}>
+                      {plan.altPrice}
+                    </p>
+                  )}
                 </div>
-                <ul className="flex-1 space-y-3 border-t border-[#eee] px-7 py-6 text-left">
+                <div className="px-7 pt-4 pb-7">
+                  {plan.description && (
+                    <p className={`text-[15px] ${dark ? "text-soft" : "text-[#444]"}`}>{plan.description}</p>
+                  )}
+                </div>
+                <ul
+                  className={`flex-1 space-y-3 border-t px-7 py-6 text-left ${
+                    dark ? "border-graphite-2" : "border-[#eee]"
+                  }`}
+                >
                   {plan.features.map((f) => (
-                    <li key={f} className="flex gap-3 text-[15px] text-[#333]">
-                      <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-[#c99a00]" />
+                    <li key={f} className={`flex gap-3 text-[15px] ${dark ? "text-soft" : "text-[#333]"}`}>
+                      <CheckCircleIcon
+                        className={`mt-0.5 size-5 shrink-0 ${dark ? "text-brand" : "text-[#c99a00]"}`}
+                      />
                       <span>{f}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="px-7 pb-7">
+                <div className="mt-auto px-7 pb-7">
                   <a
                     href={whatsappLink(
                       whatsappNumber,
@@ -101,7 +124,7 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
                     target="_blank"
                     rel="noopener noreferrer"
                     data-cta="whatsapp-plan"
-                    className={`btn w-full ${plan.featured ? "btn-brand" : "btn-dark"}`}
+                    className={`btn w-full ${dark ? "btn-brand" : "btn-dark"}`}
                   >
                     Lo quiero
                   </a>
