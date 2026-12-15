@@ -50,7 +50,7 @@ export default function OpengraphImage() {
           maxWidth: 900,
         }}
       >
-        Empieza en el gym sin miedo, con un plan hecho para ti
+        Construye músculo sin vivir en el gym
       </div>
       <div style={{ fontSize: 30, color: "#c9c9c9", marginTop: 24 }}>
         Entrenadora personal · Escobedo, N.L. · Presencial y en línea
