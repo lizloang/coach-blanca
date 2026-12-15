@@ -12,8 +12,9 @@
   --color-whatsapp: #1f9d55;
   --color-paper: #f4f4f2;
 
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
-  --font-display: var(--font-bebas), "Oswald", Impact, sans-serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  /* Bebas Neue: logo only. */
+  --font-logo: var(--font-bebas), "Oswald", Impact, sans-serif;
 }
 
 @layer base {
@@ -32,8 +33,12 @@
     overflow-x: clip;
   }
   h1,
-  h2 {
-    @apply font-display leading-[0.95] font-normal tracking-[0.01em] text-balance uppercase;
+  h2,
+  h3 {
+    @apply leading-[1.15] font-bold tracking-[-0.015em] text-balance;
+  }
+  h1 {
+    @apply leading-[1.1] font-extrabold tracking-[-0.025em];
   }
   :focus-visible {
     @apply outline-3 outline-offset-3 outline-pink;
@@ -48,13 +53,13 @@
     @apply mx-auto w-full max-w-[1240px];
   }
   .h-section {
-    @apply mb-3.5 text-[clamp(40px,5vw,64px)];
+    @apply mb-4 text-[clamp(30px,3.6vw,46px)];
   }
   .lead {
     @apply max-w-[60ch] text-lg text-soft;
   }
   .btn {
-    @apply inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-transparent px-6.5 py-3 text-[15px] font-bold tracking-[0.04em] uppercase no-underline transition-colors;
+    @apply inline-flex min-h-[50px] cursor-pointer items-center justify-center gap-2.5 rounded-full border-2 border-transparent px-6.5 py-3 text-base font-bold no-underline transition-colors;
   }
   .btn-brand {
     @apply bg-brand text-ink hover:bg-brand-hover;

@@ -17,7 +17,10 @@ export function Steps({ settings }: { settings: SiteSettings }) {
               key={step.title}
               className="flex flex-col gap-2.5 rounded-[18px] border border-line bg-graphite p-6.5"
             >
-              <span aria-hidden="true" className="font-display text-[64px] leading-[0.9] text-brand">
+              <span
+                aria-hidden="true"
+                className="text-[44px] leading-none font-extrabold tracking-[-0.03em] text-brand"
+              >
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="text-[19px] leading-tight font-bold">{step.title}</h3>

@@ -53,7 +53,7 @@ export const siteSettings = defineType({
     }),
     defineField({
       name: "heroHighlight",
-      title: "Parte del título en amarillo",
+      title: "Segunda línea del título (en amarillo)",
       type: "string",
       group: "portada",
     }),

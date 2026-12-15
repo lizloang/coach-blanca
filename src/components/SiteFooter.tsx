@@ -9,14 +9,14 @@ export function SiteFooter({ content }: { content: SiteContent }) {
     <footer className="band border-t border-line text-sm text-[#aaa]">
       <div className="container-site grid gap-7 md:grid-cols-[1.2fr_1fr_1fr]">
         <div>
-          <h2 className="mb-2.5 text-2xl text-white">{settings.name}</h2>
+          <p className="mb-2.5 font-logo text-2xl leading-none text-white uppercase">{settings.name}</p>
           <p className="mb-3">
             Entrenadora personal en {settings.city}, {settings.region}.
           </p>
           <p className="border-l-3 border-pink pl-3.5">{settings.disclaimer}</p>
         </div>
         <div>
-          <h2 className="mb-2.5 text-2xl text-white">Zonas que atiendo</h2>
+          <h2 className="mb-2.5 text-lg text-white">Zonas que atiendo</h2>
           <ul className="space-y-1">
             {municipalities.map((m) => (
               <li key={m.slug}>
@@ -28,7 +28,7 @@ export function SiteFooter({ content }: { content: SiteContent }) {
           </ul>
         </div>
         <div>
-          <h2 className="mb-2.5 text-2xl text-white">Contacto</h2>
+          <h2 className="mb-2.5 text-lg text-white">Contacto</h2>
           <p className="mb-3">
             WhatsApp: {settings.whatsappDisplay}
             <br />

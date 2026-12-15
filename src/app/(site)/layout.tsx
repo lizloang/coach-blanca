@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Poppins } from "next/font/google";
+import { Bebas_Neue, Manrope } from "next/font/google";
 import "../globals.css";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { JsonLd } from "@/components/JsonLd";
@@ -9,16 +9,17 @@ import { getSiteContent } from "@/lib/content";
 import { localBusinessSchema } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 
+/** Only for the Coach Blanca Mejía wordmark. */
 const bebas = Bebas_Neue({
   weight: "400",
   subsets: ["latin"],
   variable: "--font-bebas",
   display: "swap",
 });
-const poppins = Poppins({
-  weight: ["400", "500", "600", "700"],
+const manrope = Manrope({
+  weight: ["400", "500", "700", "800"],
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -48,7 +49,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const content = await getSiteContent();
   const { settings } = content;
   return (
-    <html lang="es-MX" className={`${bebas.variable} ${poppins.variable}`}>
+    <html lang="es-MX" className={`${bebas.variable} ${manrope.variable}`}>
       <body>
         <a
           href="#contenido"

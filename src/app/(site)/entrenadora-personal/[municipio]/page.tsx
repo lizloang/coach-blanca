@@ -82,7 +82,12 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
           <li aria-current="page">{m.name}</li>
         </ol>
       </nav>
-      <Hero settings={settings} title="Entrenadora personal en" highlight={m.shortName} lead={m.intro} />
+      <Hero
+        settings={settings}
+        title={`Entrenadora personal en ${m.shortName}.`}
+        highlight={m.inPerson ? "Presencial y en línea." : "En línea, desde donde estés."}
+        lead={m.intro}
+      />
       <Steps settings={settings} />
       <Plans
         section={settings.sections.plans}

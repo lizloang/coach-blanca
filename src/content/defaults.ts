@@ -13,8 +13,8 @@ export const defaultContent: SiteContent = {
     city: "General Escobedo",
     region: "Nuevo León",
     hero: {
-      title: "Empieza en el gym sin miedo,",
-      highlight: "con un plan hecho para ti",
+      title: "Empieza en el gym sin miedo.",
+      highlight: "Con un plan hecho para ti.",
       image: {
         url: "/images/blanca-portada.jpg",
         alt: "Coach Blanca Mejía mostrando sus bíceps en el gimnasio",

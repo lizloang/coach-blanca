@@ -53,10 +53,13 @@ export function Hero({ settings, title, highlight, lead }: Props) {
       <div className="relative px-[max(5vw,16px)] pb-[clamp(48px,7vw,104px)] lg:flex lg:min-h-[inherit] lg:items-center lg:py-[clamp(48px,7vw,104px)]">
         <div className="container-site lg:grid lg:grid-cols-[0.85fr_1fr] lg:gap-16">
           <div className="-mt-20 lg:col-start-2 lg:mt-0">
-            <h1 className="text-[clamp(52px,7vw,92px)]">
-              {title ?? hero.title} <span className="text-brand">{highlight ?? hero.highlight}</span>
+            <h1>
+              <span className="block text-[clamp(38px,4.6vw,60px)] text-white">{title ?? hero.title}</span>{" "}
+              <span className="mt-3 block text-[clamp(22px,2.5vw,32px)] leading-[1.2] font-bold tracking-[-0.015em] text-brand">
+                {highlight ?? hero.highlight}
+              </span>
             </h1>
-            <p className="lead mt-6 mb-8 text-[#e5e5e5]">{lead ?? hero.lead}</p>
+            <p className="lead mt-7 mb-10 text-[#e5e5e5]">{lead ?? hero.lead}</p>
             <a href="#planes" className="btn btn-brand w-full sm:w-auto">
               Conoce los planes
             </a>
