@@ -74,7 +74,7 @@ export const siteSettings = defineType({
       group: "portada",
     }),
     { ...imageField("heroImage", "Foto de portada"), group: "portada" },
-    sectionField("stepsSection", "Título de la sección", "pasos", { highlight: true, intro: false }),
+    sectionField("stepsSection", "Título de la sección", "pasos", { eyebrow: true, intro: false }),
     defineField({
       name: "stepsLead",
       title: "Texto de introducción",

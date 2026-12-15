@@ -41,7 +41,12 @@ const text = (value: string | null | undefined, fallback: string): string =>
 /** A section heading counts as edited only when its title is filled in. */
 const section = (value: Partial<SectionText> | null | undefined, fallback: SectionText): SectionText =>
   value?.title && value.title.trim()
-    ? { title: value.title, highlight: value.highlight || undefined, intro: value.intro || undefined }
+    ? {
+        eyebrow: value.eyebrow || fallback.eyebrow,
+        title: value.title,
+        highlight: value.highlight || undefined,
+        intro: value.intro || undefined,
+      }
     : fallback;
 
 const list = <T>(value: T[] | null | undefined, fallback: T[]): T[] =>

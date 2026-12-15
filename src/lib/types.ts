@@ -53,8 +53,9 @@ export type Municipality = {
   seoDescription?: string;
 };
 
-/** Editable heading for a page section: "title" + "highlight" (in yellow) + intro. */
+/** Editable heading for a page section: small label + "title" + "highlight" (in yellow) + intro. */
 export type SectionText = {
+  eyebrow?: string;
   title: string;
   highlight?: string;
   intro?: string;

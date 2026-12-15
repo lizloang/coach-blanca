@@ -52,7 +52,7 @@ export const defaultContent: SiteContent = {
     disclaimer:
       "Los programas de entrenamiento no sustituyen la atención médica. Si vives con hipertensión, diabetes, vienes de una cirugía o tienes otra condición, consulta a tu médico antes de iniciar actividad física.",
     sections: {
-      steps: { title: "Cómo", highlight: "trabajo" },
+      steps: { eyebrow: "Cómo trabajo", title: "Tu entrenamiento comienza contigo." },
       plans: {
         title: "Planes de entrenamiento personalizado",
         intro:
