@@ -23,16 +23,16 @@ export const defaultContent: SiteContent = {
       "Si te da pena ir al gimnasio, no pasa nada: no tienes que saber usar cada aparato ni cargar pesado desde el primer día.",
     steps: [
       {
-        title: "Me escribes",
-        body: "Por WhatsApp o Instagram. Platicamos de tus metas, tu salud y el tiempo que tienes.",
+        title: "¿Qué pasa cuando te escribo?",
+        body: "Platicamos por mensaje sobre tus metas, tu experiencia y el tiempo que tienes. Si lo vemos necesario, agendamos una llamada.",
       },
       {
-        title: "Armo tu plan",
-        body: "Totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",
+        title: "¿Cómo es mi plan?",
+        body: "Primero te hago un cuestionario médico para conocer tu salud. Con eso armo tu plan personalizado y te lo envío en PDF por WhatsApp.",
       },
       {
-        title: "Te acompaño",
-        body: "Control de progreso y cambios en tu plan cuando haga falta, a tu ritmo y sin presiones.",
+        title: "¿Cómo sé que voy bien?",
+        body: "Llevamos control de tu progreso y ajustamos el plan cuando haga falta. Si entrenamos en persona, también corrijo tu técnica en cada sesión.",
       },
     ],
     about: {

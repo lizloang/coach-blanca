@@ -3,7 +3,7 @@ import { WhatsAppIcon } from "@/components/icons";
 import { leadMessage, whatsappLink } from "@/lib/whatsapp";
 
 const LINKS = [
-  { href: "/#como-funciona", label: "Proceso" },
+  { href: "/#como-funciona", label: "Cómo trabajo" },
   { href: "/#planes", label: "Planes" },
   { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/#platiquemos", label: "Contacto" },
