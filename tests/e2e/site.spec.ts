@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.describe("home", () => {
   test("shows the main sections and a WhatsApp CTA", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Empieza en el gym");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construye músculo");
     for (const id of ["como-funciona", "planes", "platiquemos", "sobre-mi", "preguntas"]) {
       await expect(page.locator(`#${id}`)).toBeVisible();
     }
