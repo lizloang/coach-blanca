@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { Plans } from "@/components/sections/Plans";
 import { Steps } from "@/components/sections/Steps";
@@ -82,15 +81,8 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
           <li aria-current="page">{m.name}</li>
         </ol>
       </nav>
-      <Hero
-        settings={settings}
-        title="Entrenadora personal en"
-        highlight={m.shortName}
-        lead={m.intro}
-        context={context}
-        eyebrow={null}
-      />
-      <Steps settings={settings} context={context} />
+      <Hero settings={settings} title="Entrenadora personal en" highlight={m.shortName} lead={m.intro} />
+      <Steps settings={settings} />
       <Plans
         plans={m.inPerson ? content.plans : content.plans.filter((p) => !p.inPerson)}
         whatsappNumber={settings.whatsappNumber}
@@ -98,10 +90,9 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
         heading={`Planes en ${m.shortName}`}
         lead={`Entrenamiento personalizado ${modality} para ${m.name}.`}
       />
-      <Contact settings={settings} context={context} />
       <Faq faqs={content.faqs} />
+      <Contact settings={settings} context={context} />
       <Zones municipalities={content.municipalities} current={m.slug} />
-      <FinalCta whatsappNumber={settings.whatsappNumber} context={context} />
     </>
   );
 }

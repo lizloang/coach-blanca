@@ -40,7 +40,7 @@ export function Plans({ plans, whatsappNumber, context, heading, lead }: Props) 
           <h2 className="h-section">{heading ?? "Planes de entrenamiento personalizado"}</h2>
           <p className="lead mx-auto text-[#444]">
             {lead ??
-              "En línea desde cualquier parte, o en persona en Escobedo y el área metropolitana de Monterrey."}
+              "Puedes entrenar conmigo en persona, en Escobedo y el área metropolitana de Monterrey, o en línea desde cualquier parte de México."}
           </p>
         </div>
         <div
@@ -73,7 +73,7 @@ export function Plans({ plans, whatsappNumber, context, heading, lead }: Props) 
                     <Icon />
                   </span>
                   <h3 className="text-[19px] leading-tight font-bold">{plan.name}</h3>
-                  <span className="text-[13px] text-[#666]">{plan.modality}</span>
+                  <span className="text-sm font-semibold text-[#555]">{plan.modality}</span>
                   <p className="mt-4 font-display text-[64px] leading-none whitespace-nowrap">
                     {formatPrice(plan.price)}
                     <small className="ml-1 font-sans text-sm font-medium text-[#666]">{plan.unit}</small>

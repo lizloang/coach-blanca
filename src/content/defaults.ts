@@ -14,17 +14,17 @@ export const defaultContent: SiteContent = {
     city: "General Escobedo",
     region: "Nuevo León",
     hero: {
-      title: "Construye músculo",
-      highlight: "sin vivir en el gym",
-      lead: "Si quieres que armemos un plan de entrenamiento a tu medida, para evitar frustraciones y andar sin prisa, mándame mensaje y platicamos cómo arrancamos tu reconstrucción.",
+      title: "Empieza en el gym sin miedo,",
+      highlight: "con un plan hecho para ti",
+      lead: "Soy Blanca, entrenadora personal en Escobedo, Nuevo León. Te armo un plan a tu medida, presencial en el área metropolitana de Monterrey o en línea desde donde estés.",
       chips: ["Ideal si vas empezando", "Presencial en Escobedo y zona metro", "En línea en todo México"],
     },
     stepsLead:
       "Si te da pena ir al gimnasio, no pasa nada: no tienes que saber usar cada aparato ni cargar pesado desde el primer día.",
     steps: [
       {
-        title: "Me mandas EMPEZAR",
-        body: "Por WhatsApp o DM. Platicamos de tus metas, tu salud y el tiempo que tienes.",
+        title: "Me escribes",
+        body: "Por WhatsApp o Instagram. Platicamos de tus metas, tu salud y el tiempo que tienes.",
       },
       {
         title: "Armo tu plan",

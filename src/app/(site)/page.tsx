@@ -3,7 +3,6 @@ import { JsonLd } from "@/components/JsonLd";
 import { About } from "@/components/sections/About";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { Plans } from "@/components/sections/Plans";
@@ -26,13 +25,12 @@ export default async function HomePage() {
       <Hero settings={settings} />
       <Steps settings={settings} />
       <Plans plans={content.plans} whatsappNumber={settings.whatsappNumber} />
-      <Contact settings={settings} />
       <Testimonials testimonials={content.testimonials} />
       <About settings={settings} />
       <Gallery images={content.gallery} />
       <Faq faqs={content.faqs} />
+      <Contact settings={settings} />
       <Zones municipalities={content.municipalities} />
-      <FinalCta whatsappNumber={settings.whatsappNumber} />
     </>
   );
 }
