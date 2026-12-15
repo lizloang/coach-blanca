@@ -15,7 +15,7 @@ export function FloatingWhatsApp({ number, context }: { number: string; context?
       <span className="grid size-11 place-items-center rounded-full bg-[#25d366]">
         <WhatsAppIcon className="size-6.5" />
       </span>
-      WhatsApp
+      Escríbeme
     </a>
   );
 }
