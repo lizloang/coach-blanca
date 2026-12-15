@@ -48,4 +48,25 @@ describe("mergeContent", () => {
     });
     expect(merged.municipalities[0]).toMatchObject({ slug: "juarez", shortName: "Juárez", inPerson: false });
   });
+
+  it("uses edited section texts only when their title is filled in", () => {
+    const merged = mergeContent(defaultContent, {
+      settings: {
+        plansSection: { title: "Elige tu plan", intro: "" },
+        faqSection: { title: " ", intro: "x" },
+        contactSection: { whatsappText: "Escríbeme" },
+        seoTitle: "Coach en Escobedo",
+      },
+    });
+    expect(merged.settings.sections.plans).toEqual({
+      title: "Elige tu plan",
+      highlight: undefined,
+      intro: undefined,
+    });
+    expect(merged.settings.sections.faq).toEqual(defaultContent.settings.sections.faq);
+    expect(merged.settings.sections.contact.title).toBe(defaultContent.settings.sections.contact.title);
+    expect(merged.settings.sections.contact.whatsappText).toBe("Escríbeme");
+    expect(merged.settings.seo.title).toBe("Coach en Escobedo");
+    expect(merged.settings.seo.description).toBe(defaultContent.settings.seo.description);
+  });
 });

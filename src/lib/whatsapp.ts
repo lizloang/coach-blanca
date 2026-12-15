@@ -3,7 +3,7 @@ export const WA_KEYWORD = "EMPEZAR";
 
 /**
  * Builds a wa.me link with a prefilled message.
- * The number must be digits only in international format (e.g. 5218112345678).
+ * The number must be digits only in international format (e.g. 528117515056).
  */
 export function whatsappLink(number: string, message: string = WA_KEYWORD): string {
   const digits = number.replace(/\D/g, "");

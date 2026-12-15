@@ -1,15 +1,17 @@
 import type { SiteSettings } from "@/lib/types";
-import { WhatsAppButton } from "@/components/WhatsAppButton";
 
-export function Steps({ settings, context }: { settings: SiteSettings; context?: string }) {
+export function Steps({ settings }: { settings: SiteSettings }) {
   return (
     <section id="como-funciona" className="band">
       <div className="container-site">
         <h2 className="h-section">
-          Así <span className="text-brand">funciona</span>
+          {settings.sections.steps.title}{" "}
+          {settings.sections.steps.highlight && (
+            <span className="text-brand">{settings.sections.steps.highlight}</span>
+          )}
         </h2>
         <p className="lead">{settings.stepsLead}</p>
-        <ol className="mt-7.5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-7.5 grid gap-4 md:grid-cols-3">
           {settings.steps.map((step, i) => (
             <li
               key={step.title}
@@ -22,13 +24,6 @@ export function Steps({ settings, context }: { settings: SiteSettings; context?:
               <p className="text-soft">{step.body}</p>
             </li>
           ))}
-          <li className="flex flex-col justify-between gap-2.5 rounded-[18px] bg-brand p-6.5 text-ink">
-            <p className="font-display text-5xl leading-[0.95] uppercase">¿Empezamos?</p>
-            <p className="text-[#222]">Siempre se puede volver a empezar.</p>
-            <WhatsAppButton number={settings.whatsappNumber} context={context} variant="dark" icon={false}>
-              Escríbeme
-            </WhatsAppButton>
-          </li>
         </ol>
       </div>
     </section>

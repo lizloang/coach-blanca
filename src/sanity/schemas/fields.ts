@@ -18,6 +18,31 @@ export const imageField = (name: string, title: string) =>
     ],
   });
 
+/** Heading of a page section: title, part in yellow and optional intro. */
+export const sectionField = (
+  name: string,
+  title: string,
+  group: string,
+  options: { highlight?: boolean; intro?: boolean; extra?: ReturnType<typeof defineField>[] } = {},
+) =>
+  defineField({
+    name,
+    title,
+    type: "object",
+    group,
+    options: { collapsible: true, collapsed: false },
+    fields: [
+      defineField({ name: "title", title: "Título", type: "string" }),
+      ...(options.highlight
+        ? [defineField({ name: "highlight", title: "Parte del título en amarillo", type: "string" })]
+        : []),
+      ...(options.intro === false
+        ? []
+        : [defineField({ name: "intro", title: "Texto de introducción", type: "text", rows: 3 })]),
+      ...(options.extra ?? []),
+    ],
+  });
+
 export const orderField = defineField({
   name: "order",
   title: "Orden",

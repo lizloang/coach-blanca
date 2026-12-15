@@ -1,4 +1,4 @@
-import type { ImageRef, SiteContent } from "@/lib/types";
+import type { ImageRef, SectionText, SiteContent } from "@/lib/types";
 
 /** Shape returned by `siteContentQuery`, after images become ImageRefs. */
 export type RemoteContent = {
@@ -20,6 +20,13 @@ export type RemoteContent = {
     aboutParagraphs?: string[];
     aboutImage?: ImageRef;
     disclaimer?: string;
+    stepsSection?: Partial<SectionText>;
+    plansSection?: Partial<SectionText>;
+    faqSection?: Partial<SectionText>;
+    contactSection?: Partial<SectionText> & { whatsappText?: string; instagramText?: string };
+    zonesSection?: Partial<SectionText>;
+    seoTitle?: string;
+    seoDescription?: string;
   } | null;
   plans?: Partial<SiteContent["plans"][number]>[];
   faqs?: Partial<SiteContent["faqs"][number]>[];
@@ -30,6 +37,12 @@ export type RemoteContent = {
 
 const text = (value: string | null | undefined, fallback: string): string =>
   value && value.trim() ? value : fallback;
+
+/** A section heading counts as edited only when its title is filled in. */
+const section = (value: Partial<SectionText> | null | undefined, fallback: SectionText): SectionText =>
+  value?.title && value.title.trim()
+    ? { title: value.title, highlight: value.highlight || undefined, intro: value.intro || undefined }
+    : fallback;
 
 const list = <T>(value: T[] | null | undefined, fallback: T[]): T[] =>
   value && value.length > 0 ? value : fallback;
@@ -54,6 +67,8 @@ export function mergeContent(defaults: SiteContent, remote: RemoteContent | null
       price: p.price!,
       unit: p.unit ?? "",
       altPrice: p.altPrice || undefined,
+      description: p.description || undefined,
+      icon: p.icon || undefined,
       features: p.features ?? [],
       featured: Boolean(p.featured),
       inPerson: Boolean(p.inPerson),
@@ -80,6 +95,7 @@ export function mergeContent(defaults: SiteContent, remote: RemoteContent | null
       shortName: m.shortName || m.name!,
       inPerson: Boolean(m.inPerson),
       intro: m.intro ?? "",
+      seoDescription: m.seoDescription || undefined,
     }));
 
   const steps = (s.steps ?? [])
@@ -110,6 +126,21 @@ export function mergeContent(defaults: SiteContent, remote: RemoteContent | null
         image: s.aboutImage ?? d.about.image,
       },
       disclaimer: text(s.disclaimer, d.disclaimer),
+      sections: {
+        steps: section(s.stepsSection, d.sections.steps),
+        plans: section(s.plansSection, d.sections.plans),
+        faq: section(s.faqSection, d.sections.faq),
+        contact: {
+          ...section(s.contactSection, d.sections.contact),
+          whatsappText: text(s.contactSection?.whatsappText, d.sections.contact.whatsappText),
+          instagramText: text(s.contactSection?.instagramText, d.sections.contact.instagramText),
+        },
+        zones: section(s.zonesSection, d.sections.zones),
+      },
+      seo: {
+        title: text(s.seoTitle, d.seo.title),
+        description: text(s.seoDescription, d.seo.description),
+      },
       placeholderContact: whatsappNumber === d.whatsappNumber && d.placeholderContact,
     },
     plans: list(plans, defaults.plans),

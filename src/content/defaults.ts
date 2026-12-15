@@ -7,15 +7,20 @@ import type { SiteContent } from "@/lib/types";
 export const defaultContent: SiteContent = {
   settings: {
     name: "Coach Blanca Mejía",
-    // PENDIENTE: número real de WhatsApp de Blanca.
-    whatsappNumber: "5218100000000",
-    whatsappDisplay: "81 0000 0000",
+    whatsappNumber: "528117515056",
+    whatsappDisplay: "81 1751 5056",
     instagramHandle: "coachblancamejia",
     city: "General Escobedo",
     region: "Nuevo León",
     hero: {
       title: "Empieza en el gym sin miedo,",
       highlight: "con un plan hecho para ti",
+      image: {
+        url: "/images/blanca-portada.jpg",
+        alt: "Coach Blanca Mejía mostrando sus bíceps en el gimnasio",
+        width: 1200,
+        height: 1295,
+      },
       lead: "Soy Blanca, entrenadora personal en Escobedo, Nuevo León. Te armo un plan a tu medida, presencial en el área metropolitana de Monterrey o en línea desde donde estés.",
       chips: ["Ideal si vas empezando", "Presencial en Escobedo y zona metro", "En línea en todo México"],
     },
@@ -23,16 +28,16 @@ export const defaultContent: SiteContent = {
       "Si te da pena ir al gimnasio, no pasa nada: no tienes que saber usar cada aparato ni cargar pesado desde el primer día.",
     steps: [
       {
-        title: "Me mandas EMPEZAR",
-        body: "Por WhatsApp o DM. Platicamos de tus metas, tu salud y el tiempo que tienes.",
+        title: "¿Qué pasa cuando te escribo?",
+        body: "Platicamos por mensaje sobre tus metas, tu experiencia y el tiempo que tienes. Si lo vemos necesario, agendamos una llamada.",
       },
       {
-        title: "Armo tu plan",
-        body: "Totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",
+        title: "¿Cómo es mi plan?",
+        body: "Primero te hago un cuestionario médico para conocer tu salud. Con eso armo tu plan personalizado y te lo envío en PDF por WhatsApp.",
       },
       {
-        title: "Te acompaño",
-        body: "Control de progreso y cambios en tu plan cuando haga falta, a tu ritmo y sin presiones.",
+        title: "¿Cómo sé que voy bien?",
+        body: "Llevamos control de tu progreso y ajustamos el plan cuando haga falta. Si entrenamos en persona, también corrijo tu técnica en cada sesión.",
       },
     ],
     about: {
@@ -46,7 +51,35 @@ export const defaultContent: SiteContent = {
     },
     disclaimer:
       "Los programas de entrenamiento no sustituyen la atención médica. Si vives con hipertensión, diabetes, vienes de una cirugía o tienes otra condición, consulta a tu médico antes de iniciar actividad física.",
-    placeholderContact: true,
+    sections: {
+      steps: { title: "Cómo", highlight: "trabajo" },
+      plans: {
+        title: "Planes de entrenamiento personalizado",
+        intro:
+          "Puedes entrenar conmigo en persona, en Escobedo y el área metropolitana de Monterrey, o en línea desde cualquier parte de México.",
+      },
+      faq: { title: "Preguntas frecuentes" },
+      contact: {
+        title: "Platiquemos",
+        intro:
+          "Si tienes dudas sobre qué plan te conviene o cómo sería entrenar conmigo, escríbeme. Con gusto te oriento antes de que tomes cualquier decisión.",
+        whatsappText:
+          "La forma más rápida de resolver tus dudas y ver qué plan se ajusta a tu tiempo y tus objetivos.",
+        instagramText: "Conoce mi trabajo en Instagram. También puedes enviarme un mensaje directo.",
+      },
+      zones: {
+        title: "Zonas que",
+        highlight: "atiendo",
+        intro:
+          "Entrenamiento presencial en Escobedo y área metropolitana de Monterrey. En línea en todo México.",
+      },
+    },
+    seo: {
+      title: "Entrenadora personal en Escobedo, N.L. | Coach Blanca Mejía",
+      description:
+        "Entrenadora personal en Escobedo, Nuevo León, para principiantes. Planes personalizados presenciales y en línea en San Nicolás, Apodaca y Monterrey. Escríbeme EMPEZAR por WhatsApp.",
+    },
+    placeholderContact: false,
   },
   plans: [
     {
@@ -55,6 +88,9 @@ export const defaultContent: SiteContent = {
       modality: "En línea · PDF",
       price: 600,
       unit: "al mes",
+      description:
+        "Tu rutina lista para seguirla a tu ritmo, en el gym o en casa, sin adivinar qué hacer cada día.",
+      icon: "pdf",
       features: [
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos, en PDF.",
       ],
@@ -67,6 +103,9 @@ export const defaultContent: SiteContent = {
       modality: "En línea",
       price: 900,
       unit: "al mes",
+      description:
+        "Te acompaño de cerca desde donde estés: revisamos tu progreso y ajustamos el plan cuando haga falta.",
+      icon: "online",
       features: [
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",
         "Control de progreso físico.",
@@ -83,6 +122,9 @@ export const defaultContent: SiteContent = {
       price: 350,
       unit: "por sesión",
       altPrice: "o $6,500 al mes, 5 días por semana",
+      description:
+        "Entrenamos juntas, 1 a 1, en Escobedo y la zona metro. Corrijo tu técnica en cada ejercicio.",
+      icon: "presencial",
       features: [
         "Acompañamiento personal durante toda la sesión para corrección de posturas y mejoras de técnica para evitar lesiones.",
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",

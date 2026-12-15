@@ -22,23 +22,25 @@ const poppins = Poppins({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: "Entrenadora personal en Escobedo, N.L. | Coach Blanca Mejía",
-    template: "%s | Coach Blanca Mejía",
-  },
-  description:
-    "Entrenadora personal en Escobedo, Nuevo León, para principiantes. Planes personalizados presenciales y en línea en San Nicolás, Apodaca y Monterrey. Escríbeme EMPEZAR por WhatsApp.",
-  openGraph: {
-    type: "website",
-    locale: "es_MX",
-    siteName: "Coach Blanca Mejía",
-  },
-  ...(process.env.GOOGLE_SITE_VERIFICATION
-    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
-    : {}),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getSiteContent();
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: {
+      default: settings.seo.title,
+      template: "%s | Coach Blanca Mejía",
+    },
+    description: settings.seo.description,
+    openGraph: {
+      type: "website",
+      locale: "es_MX",
+      siteName: "Coach Blanca Mejía",
+    },
+    ...(process.env.GOOGLE_SITE_VERIFICATION
+      ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+      : {}),
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#111111" };
 

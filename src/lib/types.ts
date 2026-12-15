@@ -12,6 +12,8 @@ export type ImageRef = {
   height: number;
 };
 
+export type PlanIcon = "pdf" | "online" | "presencial";
+
 export type Plan = {
   id: string;
   name: string;
@@ -19,6 +21,9 @@ export type Plan = {
   price: number;
   unit: string;
   altPrice?: string;
+  /** Short pitch shown under the price. */
+  description?: string;
+  icon?: PlanIcon;
   features: string[];
   featured: boolean;
   /** Requires meeting in person (hidden on online-only municipality pages). */
@@ -44,6 +49,15 @@ export type Municipality = {
   shortName: string;
   inPerson: boolean;
   intro: string;
+  /** Text Google shows under the page title; generated when empty. */
+  seoDescription?: string;
+};
+
+/** Editable heading for a page section: "title" + "highlight" (in yellow) + intro. */
+export type SectionText = {
+  title: string;
+  highlight?: string;
+  intro?: string;
 };
 
 export type Step = {
@@ -53,7 +67,7 @@ export type Step = {
 
 export type SiteSettings = {
   name: string;
-  /** International format without "+" or spaces, e.g. 5218112345678. */
+  /** International format without "+" or spaces, e.g. 528117515056. */
   whatsappNumber: string;
   whatsappDisplay: string;
   instagramHandle: string;
@@ -76,6 +90,17 @@ export type SiteSettings = {
     image?: ImageRef;
   };
   disclaimer: string;
+  sections: {
+    steps: SectionText;
+    plans: SectionText;
+    faq: SectionText;
+    contact: SectionText & { whatsappText: string; instagramText: string };
+    zones: SectionText;
+  };
+  seo: {
+    title: string;
+    description: string;
+  };
   /** True while the WhatsApp number is still the example one. */
   placeholderContact: boolean;
 };

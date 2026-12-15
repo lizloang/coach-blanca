@@ -1,88 +1,114 @@
-import type { Plan } from "@/lib/types";
+import type { ComponentType } from "react";
+import type { Plan, PlanIcon, SectionText } from "@/lib/types";
+import { CheckCircleIcon, DocumentIcon, DumbbellIcon, PhoneIcon } from "@/components/icons";
 import { formatPrice } from "@/lib/format";
 import { leadMessage, whatsappLink } from "@/lib/whatsapp";
 
 type Props = {
   plans: Plan[];
+  section: SectionText;
   whatsappNumber: string;
   context?: string;
   heading?: string;
   lead?: string;
 };
 
-export function Plans({ plans, whatsappNumber, context, heading, lead }: Props) {
+const ICONS: Record<PlanIcon, ComponentType<{ className?: string }>> = {
+  pdf: DocumentIcon,
+  online: PhoneIcon,
+  presencial: DumbbellIcon,
+};
+
+function iconFor(plan: Plan): ComponentType<{ className?: string }> {
+  if (plan.icon) return ICONS[plan.icon];
+  return plan.inPerson ? DumbbellIcon : PhoneIcon;
+}
+
+/** Puts the featured plan in the middle, as in the Figma layout. */
+function centerFeatured(plans: Plan[]): Plan[] {
+  const featured = plans.find((p) => p.featured);
+  if (!featured || plans.length !== 3) return plans;
+  const rest = plans.filter((p) => p !== featured);
+  return [rest[0], featured, rest[1]];
+}
+
+export function Plans({ plans, section, whatsappNumber, context, heading, lead }: Props) {
+  const ordered = centerFeatured(plans);
   return (
     <section id="planes" className="band bg-paper text-ink">
       <div className="container-site">
-        <h2 className="h-section">{heading ?? "Planes de entrenamiento personalizado"}</h2>
-        <p className="lead text-[#444]">
-          {lead ??
-            "En línea desde cualquier parte, o en persona en Escobedo y el área metropolitana de Monterrey."}
-        </p>
-        <div className="mt-7.5 grid max-w-[560px] gap-4.5 lg:max-w-none lg:grid-cols-3">
-          {plans.map((plan) => (
-            <article
-              key={plan.id}
-              className={`flex flex-col gap-3 rounded-[18px] p-7 ${
-                plan.featured
-                  ? "order-first border-2 border-brand bg-ink text-white lg:order-none"
-                  : "border border-[#e2e2e2] bg-white shadow-[0_2px_0_rgba(0,0,0,.04)]"
-              }`}
-            >
-              {plan.featured && (
-                <span className="self-start rounded-full bg-brand px-3 py-0.5 text-xs font-bold tracking-[0.04em] text-ink uppercase">
-                  La más recomendada
-                </span>
-              )}
-              <span className={`text-[13px] ${plan.featured ? "text-[#bbb]" : "text-[#666]"}`}>
-                {plan.modality}
-              </span>
-              <h3 className="text-[19px] leading-tight font-bold">{plan.name}</h3>
-              <p
-                className={`font-display text-[58px] leading-none whitespace-nowrap ${plan.featured ? "text-brand" : ""}`}
-              >
-                {formatPrice(plan.price)}{" "}
-                <small
-                  className={`font-sans text-sm font-medium ${plan.featured ? "text-[#bbb]" : "text-[#666]"}`}
-                >
-                  {plan.unit}
-                </small>
-              </p>
-              {plan.altPrice && <p className="-mt-1.5 text-sm font-semibold">{plan.altPrice}</p>}
-              <ul
-                className={`flex-1 space-y-2.5 border-t pt-3.5 ${plan.featured ? "border-line" : "border-[#eee]"}`}
-              >
-                {plan.features.map((f) => (
-                  <li
-                    key={f}
-                    className={`relative pl-6.5 text-[15px] ${plan.featured ? "text-[#ddd]" : "text-[#333]"}`}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute top-[7px] left-0 h-2 w-3.5 -rotate-45 border-b-[2.5px] border-l-[2.5px] ${
-                        plan.featured ? "border-brand" : "border-[#c99a00]"
-                      }`}
-                    />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-              <a
-                href={whatsappLink(
-                  whatsappNumber,
-                  leadMessage(`me interesa: ${plan.name}${context ? ` (${context})` : ""}`),
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cta="whatsapp-plan"
-                className={`btn w-full ${plan.featured ? "btn-brand" : "btn-dark"}`}
-              >
-                Lo quiero
-              </a>
-            </article>
-          ))}
+        <div className="mx-auto max-w-[720px] text-center">
+          <h2 className="h-section">
+            {heading ?? section.title}
+            {!heading && section.highlight && <span className="text-brand"> {section.highlight}</span>}
+          </h2>
+          {(lead ?? section.intro) && <p className="lead mx-auto text-[#444]">{lead ?? section.intro}</p>}
         </div>
-        <p className="mt-4 text-[13px] text-[#666]">Precios en pesos mexicanos.</p>
+        <div
+          className={`mx-auto mt-12 grid max-w-[460px] items-start gap-6 lg:max-w-none ${
+            ordered.length === 2 ? "lg:mx-auto lg:max-w-[820px] lg:grid-cols-2" : "lg:grid-cols-3"
+          } ${ordered.some((p) => p.featured) ? "lg:pt-10" : ""}`}
+        >
+          {ordered.map((plan) => {
+            const Icon = iconFor(plan);
+            return (
+              <article
+                key={plan.id}
+                className={`relative flex flex-col rounded-[14px] bg-white text-center ${
+                  plan.featured
+                    ? "order-first mt-10 shadow-[0_18px_40px_-18px_rgba(0,0,0,.35)] ring-2 ring-ink lg:order-none lg:-mt-10"
+                    : "shadow-[0_2px_14px_rgba(0,0,0,.07)] ring-1 ring-[#e6e6e6]"
+                }`}
+              >
+                {plan.featured && (
+                  <p className="absolute inset-x-[-2px] bottom-full rounded-t-[14px] bg-ink py-2.5 text-sm font-semibold tracking-[0.06em] text-brand uppercase">
+                    El más popular
+                  </p>
+                )}
+                <div className="flex flex-col items-center gap-2 px-7 pt-9 pb-7">
+                  <span
+                    className={`mb-1 grid size-12 place-items-center rounded-full ${
+                      plan.featured ? "bg-brand text-ink" : "bg-ink text-brand"
+                    }`}
+                  >
+                    <Icon />
+                  </span>
+                  <h3 className="text-[19px] leading-tight font-bold">{plan.name}</h3>
+                  <span className="text-sm font-semibold text-[#555]">{plan.modality}</span>
+                  <p className="mt-4 font-display text-[64px] leading-none whitespace-nowrap">
+                    {formatPrice(plan.price)}
+                    <small className="ml-1 font-sans text-sm font-medium text-[#666]">{plan.unit}</small>
+                  </p>
+                  {plan.altPrice && <p className="text-sm font-semibold text-[#333]">{plan.altPrice}</p>}
+                  {plan.description && <p className="mt-3 text-[15px] text-[#444]">{plan.description}</p>}
+                </div>
+                <ul className="flex-1 space-y-3 border-t border-[#eee] px-7 py-6 text-left">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex gap-3 text-[15px] text-[#333]">
+                      <CheckCircleIcon className="mt-0.5 size-5 shrink-0 text-[#c99a00]" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="px-7 pb-7">
+                  <a
+                    href={whatsappLink(
+                      whatsappNumber,
+                      leadMessage(`me interesa: ${plan.name}${context ? ` (${context})` : ""}`),
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cta="whatsapp-plan"
+                    className={`btn w-full ${plan.featured ? "btn-brand" : "btn-dark"}`}
+                  >
+                    Lo quiero
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="mt-6 text-center text-[13px] text-[#666]">Precios en pesos mexicanos.</p>
       </div>
     </section>
   );

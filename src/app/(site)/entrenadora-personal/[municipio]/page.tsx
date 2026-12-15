@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { Contact } from "@/components/sections/Contact";
 import { Faq } from "@/components/sections/Faq";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { Hero } from "@/components/sections/Hero";
 import { Plans } from "@/components/sections/Plans";
 import { Steps } from "@/components/sections/Steps";
@@ -20,9 +19,10 @@ export async function generateStaticParams() {
 }
 
 const describe = (m: Municipality) =>
-  m.inPerson
+  m.seoDescription ??
+  (m.inPerson
     ? `Entrenadora personal en ${m.name}, N.L. Entrenamiento 1 a 1 presencial y asesoría en línea para principiantes. Escríbeme EMPEZAR por WhatsApp.`
-    : `Entrenadora personal en línea para ${m.name}, N.L. Plan personalizado y seguimiento de tu progreso, ideal si vas empezando. Escríbeme EMPEZAR por WhatsApp.`;
+    : `Entrenadora personal en línea para ${m.name}, N.L. Plan personalizado y seguimiento de tu progreso, ideal si vas empezando. Escríbeme EMPEZAR por WhatsApp.`);
 
 export async function generateMetadata({
   params,
@@ -82,25 +82,19 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
           <li aria-current="page">{m.name}</li>
         </ol>
       </nav>
-      <Hero
-        settings={settings}
-        title="Entrenadora personal en"
-        highlight={m.shortName}
-        lead={m.intro}
-        context={context}
-      />
-      <Steps settings={settings} context={context} />
+      <Hero settings={settings} title="Entrenadora personal en" highlight={m.shortName} lead={m.intro} />
+      <Steps settings={settings} />
       <Plans
+        section={settings.sections.plans}
         plans={m.inPerson ? content.plans : content.plans.filter((p) => !p.inPerson)}
         whatsappNumber={settings.whatsappNumber}
         context={m.shortName}
         heading={`Planes en ${m.shortName}`}
         lead={`Entrenamiento personalizado ${modality} para ${m.name}.`}
       />
+      <Faq faqs={content.faqs} section={settings.sections.faq} />
       <Contact settings={settings} context={context} />
-      <Faq faqs={content.faqs} />
-      <Zones municipalities={content.municipalities} current={m.slug} />
-      <FinalCta whatsappNumber={settings.whatsappNumber} context={context} />
+      <Zones municipalities={content.municipalities} section={settings.sections.zones} current={m.slug} />
     </>
   );
 }
