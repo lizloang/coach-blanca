@@ -10,8 +10,13 @@ describe("JSON-LD", () => {
     expect(schema.areaServed).toHaveLength(defaultContent.municipalities.length);
   });
 
-  it("omits the phone while it is still the placeholder", () => {
-    expect(localBusinessSchema(defaultContent)).not.toHaveProperty("telephone");
+  it("includes the real phone and omits a placeholder one", () => {
+    expect(localBusinessSchema(defaultContent)).toHaveProperty("telephone", "+528117515056");
+    const placeholder = {
+      ...defaultContent,
+      settings: { ...defaultContent.settings, placeholderContact: true },
+    };
+    expect(localBusinessSchema(placeholder)).not.toHaveProperty("telephone");
   });
 
   it("lists every FAQ", () => {

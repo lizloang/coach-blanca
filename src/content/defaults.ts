@@ -7,9 +7,8 @@ import type { SiteContent } from "@/lib/types";
 export const defaultContent: SiteContent = {
   settings: {
     name: "Coach Blanca Mejía",
-    // PENDIENTE: número real de WhatsApp de Blanca.
-    whatsappNumber: "5218100000000",
-    whatsappDisplay: "81 0000 0000",
+    whatsappNumber: "528117515056",
+    whatsappDisplay: "81 1751 5056",
     instagramHandle: "coachblancamejia",
     city: "General Escobedo",
     region: "Nuevo León",
@@ -74,7 +73,7 @@ export const defaultContent: SiteContent = {
       description:
         "Entrenadora personal en Escobedo, Nuevo León, para principiantes. Planes personalizados presenciales y en línea en San Nicolás, Apodaca y Monterrey. Escríbeme EMPEZAR por WhatsApp.",
     },
-    placeholderContact: true,
+    placeholderContact: false,
   },
   plans: [
     {

@@ -27,7 +27,7 @@ export const siteSettings = defineType({
     defineField({
       name: "whatsappNumber",
       title: "WhatsApp (formato internacional)",
-      description: "Solo números, con 521 al inicio. Ejemplo: 5218112345678",
+      description: "Solo números, con 52 al inicio. Ejemplo: 528117515056",
       type: "string",
       group: "contacto",
       validation: (r) => r.required().regex(/^\d{10,15}$/, { name: "solo números" }),
