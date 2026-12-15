@@ -57,7 +57,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <JsonLd data={localBusinessSchema(content)} />
-        <SiteHeader whatsappNumber={settings.whatsappNumber} />
+        <SiteHeader />
         <main id="contenido">{children}</main>
         <SiteFooter content={content} />
         <FloatingWhatsApp number={settings.whatsappNumber} />
