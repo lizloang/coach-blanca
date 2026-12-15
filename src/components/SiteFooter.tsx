@@ -13,15 +13,19 @@ export function SiteFooter({ content }: { content: SiteContent }) {
           <p className="mb-3">
             Entrenadora personal en {settings.city}, {settings.region}.
           </p>
-          <p className="border-l-3 border-pink pl-3.5">{settings.disclaimer}</p>
+          <p>{settings.disclaimer}</p>
         </div>
         <div>
-          <h2 className="mb-2.5 text-lg text-white">Zonas que atiendo</h2>
-          <ul className="space-y-1">
+          <h2 className="mb-2.5 text-lg text-white">Entrenadora personal en:</h2>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1">
             {municipalities.map((m) => (
               <li key={m.slug}>
-                <Link href={municipalityPath(m.slug)} className="hover:text-brand">
-                  Entrenadora personal en {m.shortName}
+                <Link
+                  href={municipalityPath(m.slug)}
+                  aria-label={`Entrenadora personal en ${m.shortName}`}
+                  className="hover:text-brand"
+                >
+                  {m.shortName}
                 </Link>
               </li>
             ))}
