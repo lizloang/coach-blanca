@@ -15,6 +15,12 @@ export const defaultContent: SiteContent = {
     hero: {
       title: "Empieza en el gym sin miedo,",
       highlight: "con un plan hecho para ti",
+      image: {
+        url: "/images/blanca-portada.jpg",
+        alt: "Coach Blanca Mejía mostrando sus bíceps en el gimnasio",
+        width: 1200,
+        height: 1295,
+      },
       lead: "Soy Blanca, entrenadora personal en Escobedo, Nuevo León. Te armo un plan a tu medida, presencial en el área metropolitana de Monterrey o en línea desde donde estés.",
       chips: ["Ideal si vas empezando", "Presencial en Escobedo y zona metro", "En línea en todo México"],
     },

@@ -18,13 +18,13 @@ export function Hero({ settings, title, highlight, lead }: Props) {
   const { hero } = settings;
   return (
     <section id="inicio" className="band">
-      <div className="container-site grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+      <div className="container-site grid items-center gap-10 lg:grid-cols-[0.85fr_1fr] lg:gap-16">
         <Photo
           image={hero.image}
           placeholder="Foto grande de Blanca en el gym"
-          sizes="(min-width: 1024px) 640px, 100vw"
+          sizes="(min-width: 1024px) 520px, 100vw"
           priority
-          className="order-last aspect-3/2 w-full rounded-[20px] lg:order-first"
+          className="order-last aspect-4/5 max-h-[680px] w-full rounded-[20px] object-[center_30%] lg:order-first"
         />
         <div>
           <h1 className="text-[clamp(52px,7vw,92px)]">
