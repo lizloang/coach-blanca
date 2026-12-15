@@ -24,7 +24,7 @@ export function SiteHeader() {
         aria-label="Principal"
         className="container-site flex min-h-16 items-center justify-between py-2.5"
       >
-        <Link href="/" className="font-display text-[28px] leading-none no-underline">
+        <Link href="/" className="font-logo text-[28px] leading-none uppercase no-underline">
           Coach Blanca <span className="text-brand">Mejía</span>
         </Link>
         <ul className="hidden gap-x-10 text-base font-medium lg:flex">

@@ -61,7 +61,7 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
                 }`}
               >
                 {plan.featured && (
-                  <p className="absolute inset-x-[-2px] bottom-full rounded-t-[14px] bg-ink py-2.5 text-sm font-semibold tracking-[0.06em] text-brand uppercase">
+                  <p className="absolute inset-x-[-2px] bottom-full rounded-t-[14px] bg-ink py-2.5 text-sm font-bold text-brand">
                     El más popular
                   </p>
                 )}
@@ -75,9 +75,11 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
                   </span>
                   <h3 className="text-[19px] leading-tight font-bold">{plan.name}</h3>
                   <span className="text-sm font-semibold text-[#555]">{plan.modality}</span>
-                  <p className="mt-4 font-display text-[64px] leading-none whitespace-nowrap">
+                  <p className="mt-4 text-[48px] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap">
                     {formatPrice(plan.price)}
-                    <small className="ml-1 font-sans text-sm font-medium text-[#666]">{plan.unit}</small>
+                    <small className="ml-1 text-sm font-medium tracking-normal text-[#666]">
+                      {plan.unit}
+                    </small>
                   </p>
                   {plan.altPrice && <p className="text-sm font-semibold text-[#333]">{plan.altPrice}</p>}
                   {plan.description && <p className="mt-3 text-[15px] text-[#444]">{plan.description}</p>}

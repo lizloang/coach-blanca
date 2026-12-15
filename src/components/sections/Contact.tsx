@@ -26,7 +26,7 @@ export function Contact({ settings, context }: { settings: SiteSettings; context
             <WhatsAppIcon className="size-10 text-whatsapp" />
             <h3 className="text-[19px] font-bold">WhatsApp</h3>
             <p className="flex-1 text-soft">{text.whatsappText}</p>
-            <span className="text-sm font-bold tracking-[0.04em] text-brand uppercase">Enviar mensaje</span>
+            <span className="text-[15px] font-bold text-brand">Enviar mensaje</span>
           </a>
           <a
             className={card}
@@ -39,7 +39,7 @@ export function Contact({ settings, context }: { settings: SiteSettings; context
             <h3 className="text-[19px] font-bold">Instagram</h3>
             <p className="-mt-1.5 text-sm font-semibold text-pink">@{settings.instagramHandle}</p>
             <p className="flex-1 text-soft">{text.instagramText}</p>
-            <span className="text-sm font-bold tracking-[0.04em] text-brand uppercase">Ver perfil</span>
+            <span className="text-[15px] font-bold text-brand">Ver perfil</span>
           </a>
         </div>
       </div>

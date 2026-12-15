@@ -21,7 +21,7 @@ export function About({ settings }: { settings: SiteSettings }) {
           <h2 className="h-section">
             {words.join(" ")} {last && <span className="text-brand">{last}</span>}
           </h2>
-          <p className="mb-4.5 font-display text-[clamp(30px,3.4vw,44px)] leading-none uppercase">
+          <p className="mb-5 text-[clamp(22px,2.4vw,30px)] leading-[1.2] font-bold tracking-[-0.015em]">
             {about.quote} <span className="text-brand">{about.quoteHighlight}</span>
           </p>
           {about.paragraphs.map((p) => (

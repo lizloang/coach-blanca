@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { ImageRef } from "@/lib/types";
 
 type Props = {
@@ -8,17 +9,20 @@ type Props = {
   className?: string;
   sizes: string;
   priority?: boolean;
+  /** Fill the positioned parent instead of using the image's own size. */
+  fill?: boolean;
+  style?: CSSProperties;
 };
 
 /** A Sanity photo, or a labeled placeholder until Blanca uploads one. */
-export function Photo({ image, placeholder, className = "", sizes, priority }: Props) {
+export function Photo({ image, placeholder, className = "", sizes, priority, fill, style }: Props) {
   if (image) {
     return (
       <Image
         src={image.url}
         alt={image.alt}
-        width={image.width}
-        height={image.height}
+        {...(fill ? { fill: true } : { width: image.width, height: image.height })}
+        style={style}
         sizes={sizes}
         priority={priority}
         className={`object-cover ${className}`}
