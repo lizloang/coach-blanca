@@ -23,12 +23,7 @@ export const sectionField = (
   name: string,
   title: string,
   group: string,
-  options: {
-    eyebrow?: boolean;
-    highlight?: boolean;
-    intro?: boolean;
-    extra?: ReturnType<typeof defineField>[];
-  } = {},
+  options: { highlight?: boolean; intro?: boolean; extra?: ReturnType<typeof defineField>[] } = {},
 ) =>
   defineField({
     name,
@@ -37,16 +32,6 @@ export const sectionField = (
     group,
     options: { collapsible: true, collapsed: false },
     fields: [
-      ...(options.eyebrow
-        ? [
-            defineField({
-              name: "eyebrow",
-              title: "Etiqueta pequeña sobre el título",
-              description: "Se muestra en mayúsculas. Ejemplo: Cómo trabajo",
-              type: "string",
-            }),
-          ]
-        : []),
       defineField({ name: "title", title: "Título", type: "string" }),
       ...(options.highlight
         ? [defineField({ name: "highlight", title: "Parte del título en amarillo", type: "string" })]

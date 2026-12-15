@@ -6,16 +6,10 @@ export function Steps({ settings }: { settings: SiteSettings }) {
     <section id="como-funciona" className="bg-ink px-[max(5vw,16px)] py-[clamp(72px,8.5vw,120px)] text-white">
       <div className="container-site grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="lg:max-w-[420px]">
-          {section.eyebrow && (
-            <p className="mb-4 text-[13px] font-bold tracking-[0.14em] text-soft uppercase">
-              {section.eyebrow}
-            </p>
-          )}
-          <h2 className="text-[clamp(32px,3.4vw,48px)] leading-[1.08] font-extrabold tracking-[-0.025em]">
-            {section.title}
+          <h2 className="h-section">
+            {section.title} {section.highlight && <span className="text-brand">{section.highlight}</span>}
           </h2>
-          <span aria-hidden="true" className="mt-6 mb-6 block h-[3px] w-12 bg-brand" />
-          <p className="text-[17px] leading-relaxed text-soft">{settings.stepsLead}</p>
+          <p className="lead">{settings.stepsLead}</p>
         </div>
         <ol className="border-b border-line">
           {settings.steps.map((step, i) => (
