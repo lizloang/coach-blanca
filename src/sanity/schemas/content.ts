@@ -64,8 +64,8 @@ export const plan = defineType({
     }),
     defineField({
       name: "featured",
-      title: "¿Es el plan más popular?",
-      description: "Se muestra al centro, resaltado.",
+      title: "¿Es el plan destacado?",
+      description: "Se muestra al centro, con fondo negro. Marca solo uno.",
       type: "boolean",
       initialValue: false,
     }),
