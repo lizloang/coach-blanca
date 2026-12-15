@@ -14,7 +14,7 @@ export const siteContentQuery = defineQuery(`{
     name, municipality, quote, "photo": photo${image}
   },
   "municipalities": *[_type == "municipality"] | order(order asc){
-    "slug": slug.current, name, shortName, inPerson, intro
+    "slug": slug.current, name, shortName, inPerson, intro, seoDescription
   },
   "gallery": *[_type == "galleryImage"] | order(order asc){ "image": image${image}, alt }
 }`);

@@ -49,6 +49,15 @@ export type Municipality = {
   shortName: string;
   inPerson: boolean;
   intro: string;
+  /** Text Google shows under the page title; generated when empty. */
+  seoDescription?: string;
+};
+
+/** Editable heading for a page section: "title" + "highlight" (in yellow) + intro. */
+export type SectionText = {
+  title: string;
+  highlight?: string;
+  intro?: string;
 };
 
 export type Step = {
@@ -81,6 +90,17 @@ export type SiteSettings = {
     image?: ImageRef;
   };
   disclaimer: string;
+  sections: {
+    steps: SectionText;
+    plans: SectionText;
+    faq: SectionText;
+    contact: SectionText & { whatsappText: string; instagramText: string };
+    zones: SectionText;
+  };
+  seo: {
+    title: string;
+    description: string;
+  };
   /** True while the WhatsApp number is still the example one. */
   placeholderContact: boolean;
 };

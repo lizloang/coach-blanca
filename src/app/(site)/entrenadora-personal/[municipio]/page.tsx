@@ -19,9 +19,10 @@ export async function generateStaticParams() {
 }
 
 const describe = (m: Municipality) =>
-  m.inPerson
+  m.seoDescription ??
+  (m.inPerson
     ? `Entrenadora personal en ${m.name}, N.L. Entrenamiento 1 a 1 presencial y asesoría en línea para principiantes. Escríbeme EMPEZAR por WhatsApp.`
-    : `Entrenadora personal en línea para ${m.name}, N.L. Plan personalizado y seguimiento de tu progreso, ideal si vas empezando. Escríbeme EMPEZAR por WhatsApp.`;
+    : `Entrenadora personal en línea para ${m.name}, N.L. Plan personalizado y seguimiento de tu progreso, ideal si vas empezando. Escríbeme EMPEZAR por WhatsApp.`);
 
 export async function generateMetadata({
   params,
@@ -84,15 +85,16 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
       <Hero settings={settings} title="Entrenadora personal en" highlight={m.shortName} lead={m.intro} />
       <Steps settings={settings} />
       <Plans
+        section={settings.sections.plans}
         plans={m.inPerson ? content.plans : content.plans.filter((p) => !p.inPerson)}
         whatsappNumber={settings.whatsappNumber}
         context={m.shortName}
         heading={`Planes en ${m.shortName}`}
         lead={`Entrenamiento personalizado ${modality} para ${m.name}.`}
       />
-      <Faq faqs={content.faqs} />
+      <Faq faqs={content.faqs} section={settings.sections.faq} />
       <Contact settings={settings} context={context} />
-      <Zones municipalities={content.municipalities} current={m.slug} />
+      <Zones municipalities={content.municipalities} section={settings.sections.zones} current={m.slug} />
     </>
   );
 }

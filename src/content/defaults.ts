@@ -46,6 +46,34 @@ export const defaultContent: SiteContent = {
     },
     disclaimer:
       "Los programas de entrenamiento no sustituyen la atención médica. Si vives con hipertensión, diabetes, vienes de una cirugía o tienes otra condición, consulta a tu médico antes de iniciar actividad física.",
+    sections: {
+      steps: { title: "Cómo", highlight: "trabajo" },
+      plans: {
+        title: "Planes de entrenamiento personalizado",
+        intro:
+          "Puedes entrenar conmigo en persona, en Escobedo y el área metropolitana de Monterrey, o en línea desde cualquier parte de México.",
+      },
+      faq: { title: "Preguntas frecuentes" },
+      contact: {
+        title: "Platiquemos",
+        intro:
+          "Si tienes dudas sobre qué plan te conviene o cómo sería entrenar conmigo, escríbeme. Con gusto te oriento antes de que tomes cualquier decisión.",
+        whatsappText:
+          "La forma más rápida de resolver tus dudas y ver qué plan se ajusta a tu tiempo y tus objetivos.",
+        instagramText: "Conoce mi trabajo en Instagram. También puedes enviarme un mensaje directo.",
+      },
+      zones: {
+        title: "Zonas que",
+        highlight: "atiendo",
+        intro:
+          "Entrenamiento presencial en Escobedo y área metropolitana de Monterrey. En línea en todo México.",
+      },
+    },
+    seo: {
+      title: "Entrenadora personal en Escobedo, N.L. | Coach Blanca Mejía",
+      description:
+        "Entrenadora personal en Escobedo, Nuevo León, para principiantes. Planes personalizados presenciales y en línea en San Nicolás, Apodaca y Monterrey. Escríbeme EMPEZAR por WhatsApp.",
+    },
     placeholderContact: true,
   },
   plans: [

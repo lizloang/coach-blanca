@@ -1,11 +1,12 @@
 import type { ComponentType } from "react";
-import type { Plan, PlanIcon } from "@/lib/types";
+import type { Plan, PlanIcon, SectionText } from "@/lib/types";
 import { CheckCircleIcon, DocumentIcon, DumbbellIcon, PhoneIcon } from "@/components/icons";
 import { formatPrice } from "@/lib/format";
 import { leadMessage, whatsappLink } from "@/lib/whatsapp";
 
 type Props = {
   plans: Plan[];
+  section: SectionText;
   whatsappNumber: string;
   context?: string;
   heading?: string;
@@ -31,17 +32,17 @@ function centerFeatured(plans: Plan[]): Plan[] {
   return [rest[0], featured, rest[1]];
 }
 
-export function Plans({ plans, whatsappNumber, context, heading, lead }: Props) {
+export function Plans({ plans, section, whatsappNumber, context, heading, lead }: Props) {
   const ordered = centerFeatured(plans);
   return (
     <section id="planes" className="band bg-paper text-ink">
       <div className="container-site">
         <div className="mx-auto max-w-[720px] text-center">
-          <h2 className="h-section">{heading ?? "Planes de entrenamiento personalizado"}</h2>
-          <p className="lead mx-auto text-[#444]">
-            {lead ??
-              "Puedes entrenar conmigo en persona, en Escobedo y el área metropolitana de Monterrey, o en línea desde cualquier parte de México."}
-          </p>
+          <h2 className="h-section">
+            {heading ?? section.title}
+            {!heading && section.highlight && <span className="text-brand"> {section.highlight}</span>}
+          </h2>
+          {(lead ?? section.intro) && <p className="lead mx-auto text-[#444]">{lead ?? section.intro}</p>}
         </div>
         <div
           className={`mx-auto mt-12 grid max-w-[460px] items-start gap-6 lg:max-w-none ${

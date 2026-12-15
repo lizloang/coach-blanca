@@ -5,7 +5,10 @@ export function Steps({ settings }: { settings: SiteSettings }) {
     <section id="como-funciona" className="band">
       <div className="container-site">
         <h2 className="h-section">
-          Cómo <span className="text-brand">trabajo</span>
+          {settings.sections.steps.title}{" "}
+          {settings.sections.steps.highlight && (
+            <span className="text-brand">{settings.sections.steps.highlight}</span>
+          )}
         </h2>
         <p className="lead">{settings.stepsLead}</p>
         <ol className="mt-7.5 grid gap-4 md:grid-cols-3">

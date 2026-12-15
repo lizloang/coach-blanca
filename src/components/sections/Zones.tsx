@@ -1,9 +1,17 @@
 import Link from "next/link";
-import type { Municipality } from "@/lib/types";
+import type { Municipality, SectionText } from "@/lib/types";
 import { municipalityPath } from "@/lib/site";
 
 /** Internal links to every municipality page (good for local SEO), grouped by modality. */
-export function Zones({ municipalities, current }: { municipalities: Municipality[]; current?: string }) {
+export function Zones({
+  municipalities,
+  section,
+  current,
+}: {
+  municipalities: Municipality[];
+  section: SectionText;
+  current?: string;
+}) {
   const items = municipalities.filter((m) => m.slug !== current);
   const groups = [
     { title: "En persona y en línea", items: items.filter((m) => m.inPerson) },
@@ -13,12 +21,10 @@ export function Zones({ municipalities, current }: { municipalities: Municipalit
     <section id="zonas" className="band bg-graphite">
       <div className="container-site">
         <h2 className="h-section">
-          {current ? "También atiendo en" : "Zonas que"}{" "}
-          <span className="text-brand">{current ? "otros municipios" : "atiendo"}</span>
+          {current ? "También atiendo en" : section.title}{" "}
+          <span className="text-brand">{current ? "otros municipios" : section.highlight}</span>
         </h2>
-        <p className="lead">
-          Entrenamiento presencial en Escobedo y área metropolitana de Monterrey. En línea en todo México.
-        </p>
+        {section.intro && <p className="lead">{section.intro}</p>}
         <div className="mt-8 grid gap-8 md:grid-cols-2">
           {groups.map((g) => (
             <div key={g.title}>

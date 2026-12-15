@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { imageField } from "./fields";
+import { imageField, sectionField } from "./fields";
 
 export const siteSettings = defineType({
   name: "siteSettings",
@@ -8,8 +8,13 @@ export const siteSettings = defineType({
   groups: [
     { name: "contacto", title: "Contacto", default: true },
     { name: "portada", title: "Portada" },
-    { name: "pasos", title: "Así funciona" },
+    { name: "pasos", title: "Cómo trabajo" },
+    { name: "planes", title: "Planes" },
     { name: "sobreMi", title: "Sobre mí" },
+    { name: "preguntas", title: "Preguntas" },
+    { name: "platiquemos", title: "Platiquemos" },
+    { name: "zonas", title: "Zonas" },
+    { name: "seo", title: "Google (SEO)" },
   ],
   fields: [
     defineField({
@@ -69,6 +74,7 @@ export const siteSettings = defineType({
       group: "portada",
     }),
     { ...imageField("heroImage", "Foto de portada"), group: "portada" },
+    sectionField("stepsSection", "Título de la sección", "pasos", { highlight: true, intro: false }),
     defineField({
       name: "stepsLead",
       title: "Texto de introducción",
@@ -130,6 +136,42 @@ export const siteSettings = defineType({
       type: "text",
       rows: 3,
       group: "sobreMi",
+    }),
+    sectionField("plansSection", "Título e introducción", "planes"),
+    sectionField("faqSection", "Título", "preguntas", { intro: false }),
+    sectionField("contactSection", "Textos", "platiquemos", {
+      extra: [
+        defineField({
+          name: "whatsappText",
+          title: "Texto de la tarjeta de WhatsApp",
+          type: "text",
+          rows: 2,
+        }),
+        defineField({
+          name: "instagramText",
+          title: "Texto de la tarjeta de Instagram",
+          type: "text",
+          rows: 2,
+        }),
+      ],
+    }),
+    sectionField("zonesSection", "Título e introducción", "zonas", { highlight: true }),
+    defineField({
+      name: "seoTitle",
+      title: "Título en Google (portada)",
+      description: "Incluye tu ciudad. Máximo 60 caracteres.",
+      type: "string",
+      group: "seo",
+      validation: (r) => r.max(60).warning("Google corta el título después de unos 60 caracteres."),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "Descripción en Google (portada)",
+      description: "El texto debajo del título en Google. Máximo 160 caracteres.",
+      type: "text",
+      rows: 2,
+      group: "seo",
+      validation: (r) => r.max(160).warning("Google corta el texto después de unos 160 caracteres."),
     }),
   ],
   preview: { prepare: () => ({ title: "Datos generales" }) },

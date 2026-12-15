@@ -174,6 +174,15 @@ export const municipality = defineType({
       type: "text",
       rows: 4,
     }),
+    defineField({
+      name: "seoDescription",
+      title: "Descripción para Google",
+      description:
+        "El texto que aparece debajo del título en Google. Máximo 160 caracteres. Si lo dejas vacío, se genera solo.",
+      type: "text",
+      rows: 2,
+      validation: (r) => r.max(160).warning("Google corta el texto después de unos 160 caracteres."),
+    }),
     orderField,
   ],
   preview: { select: { title: "name", subtitle: "slug.current" } },
