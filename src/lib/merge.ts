@@ -54,6 +54,8 @@ export function mergeContent(defaults: SiteContent, remote: RemoteContent | null
       price: p.price!,
       unit: p.unit ?? "",
       altPrice: p.altPrice || undefined,
+      description: p.description || undefined,
+      icon: p.icon || undefined,
       features: p.features ?? [],
       featured: Boolean(p.featured),
       inPerson: Boolean(p.inPerson),

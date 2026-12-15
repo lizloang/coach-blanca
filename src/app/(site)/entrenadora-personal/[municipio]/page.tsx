@@ -88,6 +88,7 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
         highlight={m.shortName}
         lead={m.intro}
         context={context}
+        eyebrow={null}
       />
       <Steps settings={settings} context={context} />
       <Plans

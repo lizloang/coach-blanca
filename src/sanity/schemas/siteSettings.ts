@@ -62,6 +62,8 @@ export const siteSettings = defineType({
     defineField({
       name: "heroChips",
       title: "Etiquetas",
+      description: "Ya no se muestran en la portada nueva.",
+      hidden: true,
       type: "array",
       of: [{ type: "string" }],
       group: "portada",

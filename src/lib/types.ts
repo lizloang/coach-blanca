@@ -12,6 +12,8 @@ export type ImageRef = {
   height: number;
 };
 
+export type PlanIcon = "pdf" | "online" | "presencial";
+
 export type Plan = {
   id: string;
   name: string;
@@ -19,6 +21,9 @@ export type Plan = {
   price: number;
   unit: string;
   altPrice?: string;
+  /** Short pitch shown under the price. */
+  description?: string;
+  icon?: PlanIcon;
   features: string[];
   featured: boolean;
   /** Requires meeting in person (hidden on online-only municipality pages). */

@@ -2,10 +2,9 @@ import Link from "next/link";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 const LINKS = [
-  { href: "/#como-funciona", label: "Cómo funciona" },
   { href: "/#planes", label: "Planes" },
-  { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/#platiquemos", label: "Contacto" },
+  { href: "/#sobre-mi", label: "Sobre mí" },
 ];
 
 export function SiteHeader({ whatsappNumber, context }: { whatsappNumber: string; context?: string }) {

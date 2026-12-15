@@ -37,6 +37,26 @@ export const plan = defineType({
       type: "string",
     }),
     defineField({
+      name: "description",
+      title: "Descripción corta",
+      description: "Una o dos frases debajo del precio.",
+      type: "text",
+      rows: 2,
+    }),
+    defineField({
+      name: "icon",
+      title: "Ícono",
+      type: "string",
+      options: {
+        list: [
+          { title: "Documento (PDF)", value: "pdf" },
+          { title: "Celular (en línea)", value: "online" },
+          { title: "Pesa (presencial)", value: "presencial" },
+        ],
+        layout: "radio",
+      },
+    }),
+    defineField({
       name: "features",
       title: "Qué incluye",
       type: "array",
@@ -44,7 +64,8 @@ export const plan = defineType({
     }),
     defineField({
       name: "featured",
-      title: "¿Es el plan recomendado?",
+      title: "¿Es el plan más popular?",
+      description: "Se muestra al centro, resaltado.",
       type: "boolean",
       initialValue: false,
     }),

@@ -14,9 +14,9 @@ export const defaultContent: SiteContent = {
     city: "General Escobedo",
     region: "Nuevo León",
     hero: {
-      title: "Empieza en el gym sin miedo,",
-      highlight: "con un plan hecho para ti",
-      lead: "Soy Blanca, entrenadora personal en Escobedo, Nuevo León. Te armo un plan a tu medida, presencial en el área metropolitana de Monterrey o en línea desde donde estés.",
+      title: "Construye músculo",
+      highlight: "sin vivir en el gym",
+      lead: "Si quieres que armemos un plan de entrenamiento a tu medida, para evitar frustraciones y andar sin prisa, mándame mensaje y platicamos cómo arrancamos tu reconstrucción.",
       chips: ["Ideal si vas empezando", "Presencial en Escobedo y zona metro", "En línea en todo México"],
     },
     stepsLead:
@@ -55,6 +55,9 @@ export const defaultContent: SiteContent = {
       modality: "En línea · PDF",
       price: 600,
       unit: "al mes",
+      description:
+        "Tu rutina lista para seguirla a tu ritmo, en el gym o en casa, sin adivinar qué hacer cada día.",
+      icon: "pdf",
       features: [
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos, en PDF.",
       ],
@@ -67,6 +70,9 @@ export const defaultContent: SiteContent = {
       modality: "En línea",
       price: 900,
       unit: "al mes",
+      description:
+        "Te acompaño de cerca desde donde estés: revisamos tu progreso y ajustamos el plan cuando haga falta.",
+      icon: "online",
       features: [
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",
         "Control de progreso físico.",
@@ -83,6 +89,9 @@ export const defaultContent: SiteContent = {
       price: 350,
       unit: "por sesión",
       altPrice: "o $6,500 al mes, 5 días por semana",
+      description:
+        "Entrenamos juntas, 1 a 1, en Escobedo y la zona metro. Corrijo tu técnica en cada ejercicio.",
+      icon: "presencial",
       features: [
         "Acompañamiento personal durante toda la sesión para corrección de posturas y mejoras de técnica para evitar lesiones.",
         "Plan de entrenamiento totalmente personalizado de acuerdo a tus gustos, necesidades y objetivos.",
