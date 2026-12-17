@@ -1,0 +1,915 @@
+/*
+ * Version D — Creative Experimental: "Este plan todavía no existe."
+ * The page is the product. Blanca sells a plan written for one person, so
+ * the visitor writes the first draft of that plan while scrolling: a printed
+ * sheet fills itself in, gets stamped and goes to Blanca by WhatsApp.
+ * Poster yellow, print black, a pink stamp, and a typewriter-like mono.
+ */
+
+.page {
+  --yellow: #ffc800;
+  --black: #0d0d0d;
+  --paper: #fafaf5;
+  --pink: #e8799b;
+  --stamp: #d9466f;
+  --grey: #8d8a82;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  background: var(--black);
+  color: var(--paper);
+  font-family: var(--d-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.display {
+  font-family: var(--d-display), system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+.mono {
+  font-family: var(--d-mono), ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.wrap {
+  width: min(1320px, 100% - 2 * max(5vw, 18px));
+  margin-inline: auto;
+}
+
+/* Brutalist buttons: a hard shadow that the button presses into. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 24px;
+  background: var(--black);
+  color: var(--yellow);
+  border: 2px solid var(--black);
+  box-shadow: 5px 5px 0 var(--black);
+  font-family: var(--d-display), sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--black);
+}
+.btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--black);
+}
+.btnYellow {
+  background: var(--yellow);
+  color: var(--black);
+  border-color: var(--yellow);
+  box-shadow: 5px 5px 0 var(--paper);
+}
+.btnYellow:hover {
+  box-shadow: 3px 3px 0 var(--paper);
+}
+.btnYellow:active {
+  box-shadow: 0 0 0 var(--paper);
+}
+.btnSmall {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 13px;
+  box-shadow: 3px 3px 0 var(--black);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--yellow);
+  color: var(--black);
+  border-bottom: 2px solid var(--black);
+}
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+}
+.logo {
+  font-size: 18px;
+  color: var(--black);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+.nav {
+  display: none;
+  gap: 28px;
+}
+.nav a {
+  color: var(--black);
+  text-decoration: none;
+}
+.nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (min-width: 980px) {
+  .nav {
+    display: flex;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  overflow: clip;
+  background: var(--yellow);
+  color: var(--black);
+  padding-block: 24px clamp(40px, 5vw, 72px);
+  border-bottom: 2px solid var(--black);
+}
+.docMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--black);
+}
+.heroStage {
+  position: relative;
+  min-height: min(76svh, 760px);
+}
+.h1 {
+  position: relative;
+  z-index: 2;
+  margin: clamp(24px, 4vw, 48px) 0 0;
+  font-size: clamp(46px, 10.2vw, 190px);
+}
+.h1 > span {
+  display: block;
+  white-space: nowrap;
+}
+.h1 > span:nth-child(2) {
+  padding-left: 0.9em;
+}
+/* "EXISTE." printed as a reversed block, like a rubber-stamped label. */
+.h1 > span:nth-child(3) {
+  width: fit-content;
+  padding: 0.04em 0.12em 0.02em;
+  background: var(--black);
+  color: var(--yellow);
+}
+/* Lines slide sideways in opposite directions as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .h1 > span:nth-child(odd) {
+      animation: toLeft linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+    .h1 > span:nth-child(2) {
+      animation: toRight linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes toLeft {
+  to {
+    transform: translateX(-12%);
+  }
+}
+@keyframes toRight {
+  to {
+    transform: translateX(10%);
+  }
+}
+/* Blanca as a printed poster: black ink on yellow, with a halftone screen. */
+.poster {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: calc(-1 * clamp(40px, 5vw, 72px));
+  width: min(52vw, 560px);
+  aspect-ratio: 834 / 1140;
+}
+.poster img {
+  object-fit: contain;
+  object-position: bottom;
+  filter: grayscale(1) contrast(1.5) brightness(1.08);
+  mix-blend-mode: multiply;
+}
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255, 200, 0, 0.9) 0.9px, transparent 1.4px) 0 0 / 5px 5px;
+  mix-blend-mode: lighten;
+  mask: url("/images/lab/blanca-recorte.webp") bottom / contain no-repeat;
+  pointer-events: none;
+}
+.heroFoot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 20px;
+  max-width: 520px;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+.heroFoot p {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+@media (max-width: 759px) {
+  .docMeta span:nth-child(2) {
+    display: none;
+  }
+  .h1 {
+    font-size: 15vw;
+  }
+  .h1 > span {
+    white-space: normal;
+  }
+  .h1 > span:nth-child(2) {
+    padding-left: 0;
+  }
+  .heroStage {
+    min-height: 0;
+  }
+  .poster {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: 78vw;
+    margin: -12vw -4vw calc(-1 * clamp(40px, 5vw, 72px)) auto;
+  }
+  .heroFoot {
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster {
+    animation: print 1.2s var(--ease) 0.2s both;
+  }
+}
+@keyframes print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- Builder ---------- */
+
+.builder {
+  padding-block: clamp(72px, 9vw, 140px);
+  background: #121212;
+}
+.h2 {
+  margin: 0 0 20px;
+  font-size: clamp(40px, 6vw, 100px);
+}
+.intro {
+  max-width: 52ch;
+  margin: 0;
+  color: #bdb9b0;
+}
+.builderGrid {
+  display: grid;
+  gap: 40px;
+  margin-top: 56px;
+}
+@media (min-width: 1000px) {
+  .builderGrid {
+    grid-template-columns: 1fr 0.9fr;
+    gap: 64px;
+    align-items: start;
+  }
+  .sheetWrap {
+    position: sticky;
+    top: 84px;
+  }
+}
+.step {
+  margin: 0 0 32px;
+  padding: 0;
+  border: 0;
+}
+.stepLegend {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  margin-bottom: 14px;
+  font-family: var(--d-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2vw, 26px);
+  letter-spacing: -0.02em;
+}
+.stepLegend span {
+  font-family: var(--d-mono), monospace;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--yellow);
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.choice {
+  min-height: 48px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--paper);
+  border: 2px solid #3b3b3b;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    color 0.2s,
+    transform 0.15s;
+}
+.choice small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.choice:hover {
+  border-color: var(--yellow);
+}
+.choice:active {
+  transform: scale(0.97);
+}
+.choice[aria-pressed="true"] {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--black);
+}
+.nameInput {
+  width: min(100%, 420px);
+  min-height: 52px;
+  padding: 0 16px;
+  background: transparent;
+  border: 2px solid #3b3b3b;
+  color: var(--paper);
+  font: inherit;
+  font-size: 18px;
+}
+.nameInput:focus {
+  border-color: var(--yellow);
+  outline: none;
+}
+
+/* The sheet: a printed training plan that fills itself in. */
+.sheet {
+  position: relative;
+  padding: clamp(20px, 3vw, 36px);
+  background: var(--paper);
+  color: var(--black);
+  box-shadow: 10px 10px 0 var(--yellow);
+}
+.sheetHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--black);
+}
+.sheetTitle {
+  margin: 4px 0 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+.fields {
+  margin: 0;
+}
+.field {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px dashed #c9c6bd;
+}
+.field dt {
+  color: #6b6861;
+}
+.field dd {
+  margin: 0;
+  font-family: var(--d-display), sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.empty {
+  color: #b9b5ab;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .filled {
+    animation: ink 0.5s var(--ease) both;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(3px);
+  }
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 18px;
+}
+.totalPrice {
+  font-size: clamp(40px, 4vw, 60px);
+}
+.totalPrice small {
+  font-family: var(--d-sans), sans-serif;
+  font-size: 15px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.why {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: #3d3b37;
+}
+.sheetActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+  margin-top: 22px;
+}
+.reset {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #6b6861;
+  cursor: pointer;
+  min-height: 44px;
+}
+.progress {
+  height: 6px;
+  margin-top: 18px;
+  background: #e6e3da;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--black);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease);
+}
+.stampSlot {
+  position: absolute;
+  top: 70px;
+  right: 18px;
+  pointer-events: none;
+}
+.stamp {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 3px solid var(--stamp);
+  color: var(--stamp);
+  font-family: var(--d-display), sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: rotate(-9deg);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  }
+}
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-20deg) scale(2.2);
+  }
+}
+
+/* ---------- Counter: 01 → 07 while the section is pinned ---------- */
+
+.counter {
+  position: relative;
+  height: 220vh;
+  background: var(--pink);
+  color: var(--black);
+}
+.counterSticky {
+  position: sticky;
+  top: 60px;
+  height: calc(100svh - 60px);
+  display: grid;
+  align-content: center;
+  overflow: clip;
+}
+.counterGrid {
+  display: grid;
+  gap: 24px;
+  align-items: end;
+}
+@media (min-width: 1000px) {
+  .counterGrid {
+    grid-template-columns: auto 1fr;
+    gap: 56px;
+  }
+}
+.count {
+  margin: 0;
+  font-size: clamp(180px, 34vw, 520px);
+  line-height: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+.counterText h2 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 64px);
+}
+.counterText p {
+  margin: 0;
+  max-width: 42ch;
+  font-size: 20px;
+  line-height: 1.45;
+}
+.counterTail {
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+.counter[data-done="false"] .counterTail {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .counter {
+    height: auto;
+  }
+  .counterSticky {
+    position: static;
+    height: auto;
+    padding-block: 96px;
+  }
+}
+
+/* ---------- Plan dial ---------- */
+
+.plans {
+  padding-block: clamp(72px, 9vw, 140px);
+  background: var(--paper);
+  color: var(--black);
+}
+.dial {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--n), 1fr);
+  margin-top: 40px;
+  border: 2px solid var(--black);
+  background: #fff;
+}
+.thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / var(--n));
+  background: var(--yellow);
+  border-inline: 2px solid var(--black);
+  transform: translateX(calc(var(--i) * 100%));
+  transition: transform 0.45s var(--ease);
+}
+.dialOption {
+  position: relative;
+  z-index: 1;
+  min-height: 64px;
+  padding: 10px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--black);
+  font-family: var(--d-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(11px, 3vw, 18px);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.dialOption small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--d-mono), monospace;
+  font-weight: 400;
+  font-size: 11px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.dialPanel {
+  display: grid;
+  gap: 24px 56px;
+  padding-top: 40px;
+}
+@media (min-width: 1000px) {
+  .dialPanel {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+}
+.bigPrice {
+  margin: 0;
+  font-size: clamp(88px, 13vw, 220px);
+  line-height: 0.85;
+}
+.bigPrice small {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--d-sans), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swap {
+    animation: swapIn 0.45s var(--ease) both;
+  }
+}
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.planTitle {
+  margin: 0 0 6px;
+  font-size: clamp(26px, 2.6vw, 38px);
+}
+.planList {
+  margin: 18px 0 24px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.planList li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+}
+.planList li::before {
+  content: "→";
+  font-weight: 700;
+}
+
+/* ---------- Rules marquee ---------- */
+
+.rules {
+  overflow: clip;
+  padding-block: 28px;
+  background: var(--yellow);
+  color: var(--black);
+  border-block: 2px solid var(--black);
+}
+.rulesRow {
+  display: flex;
+  width: max-content;
+  font-size: clamp(34px, 5.2vw, 84px);
+}
+.rulesRow span {
+  padding-right: 0.6em;
+}
+.rulesRow + .rulesRow {
+  color: var(--stamp);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rulesRow {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+    .rulesRow + .rulesRow {
+      animation-name: driftBack;
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-30%);
+  }
+}
+@keyframes driftBack {
+  from {
+    transform: translateX(-30%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- Process as a log ---------- */
+
+.log {
+  padding-block: clamp(72px, 9vw, 140px);
+}
+.logList {
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--d-mono), monospace;
+  font-size: clamp(15px, 1.5vw, 19px);
+}
+.logList li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px 16px;
+  padding: 20px 0;
+  border-top: 1px solid #2c2c2c;
+}
+.logList li b {
+  color: var(--yellow);
+  font-weight: 500;
+}
+.logList h3 {
+  margin: 0 0 4px;
+  font-family: var(--d-display), sans-serif;
+  font-size: clamp(20px, 2vw, 28px);
+  letter-spacing: -0.02em;
+}
+.logList p {
+  margin: 0;
+  color: #bdb9b0;
+  font-family: var(--d-sans), sans-serif;
+  font-size: 16px;
+  max-width: 64ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-inview="pending"] .logList li {
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-inview="shown"] .logList li {
+    transition: clip-path 0.8s steps(24, end);
+    transition-delay: calc(var(--i) * 0.35s);
+  }
+}
+
+/* ---------- FAQ ---------- */
+
+.faq {
+  padding-block: 0 clamp(72px, 9vw, 140px);
+}
+.faqGrid {
+  display: grid;
+  gap: 0 48px;
+  margin-top: 32px;
+}
+@media (min-width: 900px) {
+  .faqGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.faqGrid details {
+  border-top: 1px solid #2c2c2c;
+}
+.faqGrid summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  min-height: 64px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+.faqGrid summary::-webkit-details-marker {
+  display: none;
+}
+.faqGrid summary::after {
+  content: "+";
+  font-family: var(--d-mono), monospace;
+  color: var(--yellow);
+  font-size: 20px;
+}
+.faqGrid details[open] summary::after {
+  content: "−";
+}
+.faqGrid p {
+  margin: 0 0 18px;
+  color: #bdb9b0;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--yellow);
+  color: var(--black);
+  padding-block: 40px 120px;
+  overflow: clip;
+}
+@media (min-width: 980px) {
+  .footer {
+    padding-bottom: 32px;
+  }
+}
+.wordmark {
+  margin: 0;
+  font-size: clamp(40px, 11.2vw, 210px);
+  line-height: 0.85;
+  white-space: nowrap;
+}
+.footerRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px 40px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid var(--black);
+}
+.footer a {
+  color: var(--black);
+}
+.zones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+/* ---------- Sticky mobile CTA ---------- */
+
+.sticky {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--black);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--black);
+  transition: transform 0.35s var(--ease);
+}
+.sticky[data-visible="false"] {
+  transform: translateY(110%);
+}
+.sticky a {
+  display: grid;
+  place-items: center;
+  min-height: 56px;
+  font-family: var(--d-display), sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.sticky a:first-child {
+  background: var(--yellow);
+  color: var(--black);
+}
+.sticky a:last-child {
+  color: var(--paper);
+}
+@media (min-width: 980px) {
+  .sticky {
+    display: none;
+  }
+}
+
+.page :focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 3px;
+}
