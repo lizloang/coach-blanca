@@ -4,8 +4,8 @@ import { useRef } from "react";
 import Link from "next/link";
 
 const LINKS = [
-  { href: "/#como-funciona", label: "Cómo trabajo" },
   { href: "/#planes", label: "Planes" },
+  { href: "/#como-funciona", label: "Cómo trabajo" },
   { href: "/#sobre-mi", label: "Sobre mí" },
   { href: "/#platiquemos", label: "Contacto" },
 ];

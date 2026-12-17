@@ -23,12 +23,12 @@ export default async function HomePage() {
     <>
       <JsonLd data={faqSchema(content.faqs)} />
       <Hero settings={settings} />
-      <Steps settings={settings} />
       <Plans
         plans={content.plans}
         section={settings.sections.plans}
         whatsappNumber={settings.whatsappNumber}
       />
+      <Steps settings={settings} />
       <Testimonials testimonials={content.testimonials} />
       <About settings={settings} />
       <Gallery images={content.gallery} />
