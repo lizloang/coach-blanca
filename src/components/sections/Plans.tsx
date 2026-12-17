@@ -58,15 +58,15 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
               <article
                 key={plan.id}
                 data-featured={dark || undefined}
-                className={`relative flex flex-col rounded-[14px] text-center lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0 ${
+                className={`group relative flex flex-col rounded-[14px] text-center ring-1 transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-[0_22px_44px_-18px_rgba(0,0,0,.32)] hover:ring-2 hover:ring-brand motion-safe:hover:-translate-y-1.5 lg:row-span-5 lg:grid lg:grid-rows-subgrid lg:gap-0 ${
                   dark
-                    ? "order-first bg-ink text-white lg:order-none"
-                    : "bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,.05)] ring-1 ring-[#e4e4e4]"
+                    ? "order-first bg-ink text-white ring-ink lg:order-none"
+                    : "bg-white text-ink shadow-[0_1px_4px_rgba(0,0,0,.05)] ring-[#e4e4e4]"
                 }`}
               >
                 <div className="flex flex-col items-center gap-2 px-7 pt-9">
                   <span
-                    className={`mb-1 grid size-12 place-items-center rounded-full ${
+                    className={`mb-1 grid size-12 place-items-center rounded-full transition-[scale] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:group-hover:scale-110 ${
                       dark ? "bg-brand text-ink" : "bg-ink text-brand"
                     }`}
                   >
