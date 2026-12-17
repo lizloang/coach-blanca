@@ -82,3 +82,23 @@
     mask-composite: intersect;
   }
 }
+
+/* «Sobre mí» on scroll: photo fades in, then the text rises 16px. Once only
+   (see Reveal.tsx); nothing moves with prefers-reduced-motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal="shown"] .reveal-photo {
+    transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  [data-reveal="shown"] .reveal-text {
+    transition:
+      opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+      translate 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+  }
+  [data-reveal="pending"] .reveal-photo,
+  [data-reveal="pending"] .reveal-text {
+    opacity: 0;
+  }
+  [data-reveal="pending"] .reveal-text {
+    translate: 0 16px;
+  }
+}

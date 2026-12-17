@@ -1,5 +1,6 @@
 import type { SiteSettings } from "@/lib/types";
 import { Photo } from "@/components/Photo";
+import { Reveal } from "@/components/Reveal";
 
 export function About({ settings }: { settings: SiteSettings }) {
   const { about } = settings;
@@ -8,8 +9,8 @@ export function About({ settings }: { settings: SiteSettings }) {
   const last = words.length > 1 ? words.pop() : undefined;
   return (
     <section id="sobre-mi" className="band">
-      <div className="container-site grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-[0.9fr_1.1fr]">
-        <div className="overflow-hidden rounded-[20px]">
+      <Reveal className="container-site grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-[0.9fr_1.1fr]">
+        <div className="reveal-photo overflow-hidden rounded-[20px]">
           <Photo
             image={about.image}
             placeholder="Foto de Blanca con sus asesoradas en el gym"
@@ -17,7 +18,7 @@ export function About({ settings }: { settings: SiteSettings }) {
             className="aspect-16/11 w-full md:aspect-4/5"
           />
         </div>
-        <div>
+        <div className="reveal-text">
           <h2 className="h-section">
             {words.join(" ")} {last && <span className="text-brand">{last}</span>}
           </h2>
@@ -30,7 +31,7 @@ export function About({ settings }: { settings: SiteSettings }) {
             </p>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
