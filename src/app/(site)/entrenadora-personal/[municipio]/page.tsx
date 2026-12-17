@@ -88,7 +88,6 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
         highlight={m.inPerson ? "Presencial y en línea." : "En línea, desde donde estés."}
         lead={m.intro}
       />
-      <Steps settings={settings} />
       <Plans
         section={settings.sections.plans}
         plans={m.inPerson ? content.plans : content.plans.filter((p) => !p.inPerson)}
@@ -97,6 +96,7 @@ export default async function MunicipalityPage({ params }: PageProps<"/entrenado
         heading={`Planes en ${m.shortName}`}
         lead={`Entrenamiento personalizado ${modality} para ${m.name}.`}
       />
+      <Steps settings={settings} />
       <Faq faqs={content.faqs} section={settings.sections.faq} />
       <Contact settings={settings} context={context} />
       <Zones municipalities={content.municipalities} section={settings.sections.zones} current={m.slug} />
