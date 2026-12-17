@@ -19,7 +19,7 @@ export function SiteHeader() {
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => menu.current?.removeAttribute("open");
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-ink px-[max(5vw,16px)]">
+    <header className="sticky top-0 z-30 border-b border-line bg-ink px-[max(5vw,16px)] text-white">
       <nav
         aria-label="Principal"
         className="container-site flex min-h-16 items-center justify-between py-2.5"
