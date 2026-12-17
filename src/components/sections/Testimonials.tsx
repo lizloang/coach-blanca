@@ -5,7 +5,7 @@ import { Photo } from "@/components/Photo";
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   if (testimonials.length === 0) return null;
   return (
-    <section className="band bg-graphite">
+    <section data-bg="graphite" className="band bg-graphite">
       <div className="container-site">
         <h2 className="h-section">
           Lo que dicen mis <span className="text-brand">asesoradas</span>

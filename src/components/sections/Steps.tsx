@@ -3,7 +3,11 @@ import type { SiteSettings } from "@/lib/types";
 export function Steps({ settings }: { settings: SiteSettings }) {
   const section = settings.sections.steps;
   return (
-    <section id="como-funciona" className="bg-ink px-[max(5vw,16px)] py-[clamp(72px,8.5vw,120px)] text-white">
+    <section
+      id="como-funciona"
+      data-bg="ink"
+      className="bg-ink px-[max(5vw,16px)] py-[clamp(72px,8.5vw,120px)] text-white"
+    >
       <div className="container-site grid gap-12 lg:grid-cols-[2fr_3fr] lg:gap-16">
         <div className="lg:max-w-[420px]">
           <h2 className="h-section">

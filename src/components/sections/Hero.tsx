@@ -30,7 +30,12 @@ const grade: CSSProperties = { filter: "contrast(1.08) saturate(0.78) brightness
 export function Hero({ settings, title, highlight, lead }: Props) {
   const { hero } = settings;
   return (
-    <section id="inicio" className="relative overflow-hidden lg:min-h-[min(calc(100svh-65px),860px)]">
+    <section
+      id="inicio"
+      data-bg="ink"
+      data-bg-solid=""
+      className="relative overflow-hidden lg:min-h-[min(calc(100svh-65px),860px)]"
+    >
       <div
         className="hero-photo relative h-[min(72svh,560px)] w-full lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[56%]"
         style={{ "--mask-mobile": maskMobile, "--mask-desktop": maskDesktop } as CSSProperties}

@@ -9,7 +9,7 @@ const channel =
 export function Contact({ settings, context }: { settings: SiteSettings; context?: string }) {
   const text = settings.sections.contact;
   return (
-    <section id="platiquemos" className="band">
+    <section id="platiquemos" data-bg="ink" className="band">
       <div className="container-site grid gap-10 lg:grid-cols-[1.1fr_1fr_1fr] lg:items-start lg:gap-10">
         <div>
           <h2 className="h-section">

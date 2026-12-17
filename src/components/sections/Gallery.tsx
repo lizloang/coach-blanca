@@ -5,7 +5,7 @@ import { Photo } from "@/components/Photo";
 export function Gallery({ images }: { images: ImageRef[] }) {
   if (images.length === 0) return null;
   return (
-    <section className="band bg-graphite">
+    <section data-bg="graphite" className="band bg-graphite">
       <div className="container-site">
         <h2 className="h-section">
           Mis asesoradas en <span className="text-brand">acción</span>

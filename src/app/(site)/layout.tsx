@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bebas_Neue, Manrope } from "next/font/google";
 import "../globals.css";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
+import { ScrollBackground } from "@/components/ScrollBackground";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -62,6 +63,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         <main id="contenido">{children}</main>
         <SiteFooter content={content} />
         <FloatingWhatsApp number={settings.whatsappNumber} />
+        <ScrollBackground />
       </body>
     </html>
   );

@@ -2,7 +2,7 @@ import type { Faq as FaqItem, SectionText } from "@/lib/types";
 
 export function Faq({ faqs, section }: { faqs: FaqItem[]; section: SectionText }) {
   return (
-    <section id="preguntas" className="band">
+    <section id="preguntas" data-bg="ink" className="band">
       <div className="container-site">
         <h2 className="h-section">
           {section.title}

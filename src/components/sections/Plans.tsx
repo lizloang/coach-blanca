@@ -35,14 +35,14 @@ function centerFeatured(plans: Plan[]): Plan[] {
 export function Plans({ plans, section, whatsappNumber, context, heading, lead }: Props) {
   const ordered = centerFeatured(plans);
   return (
-    <section id="planes" className="band bg-paper text-ink">
+    <section id="planes" data-bg="paper" className="band bg-paper text-ink">
       <div className="container-site">
         <div className="mx-auto max-w-[720px] text-center">
           <h2 className="h-section">
             {heading ?? section.title}
             {!heading && section.highlight && <span className="text-brand"> {section.highlight}</span>}
           </h2>
-          {(lead ?? section.intro) && <p className="lead mx-auto text-[#444]">{lead ?? section.intro}</p>}
+          {(lead ?? section.intro) && <p className="lead text-page-muted mx-auto">{lead ?? section.intro}</p>}
         </div>
         {/* On desktop each card spans 5 rows of a shared subgrid, so icons, prices,
             separators and buttons line up and every card takes the tallest height. */}
@@ -129,7 +129,7 @@ export function Plans({ plans, section, whatsappNumber, context, heading, lead }
             );
           })}
         </div>
-        <p className="mt-6 text-center text-[13px] text-[#666]">Precios en pesos mexicanos.</p>
+        <p className="text-page-muted mt-6 text-center text-[13px]">Precios en pesos mexicanos.</p>
       </div>
     </section>
   );

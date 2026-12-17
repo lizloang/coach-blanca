@@ -8,7 +8,7 @@ export function About({ settings }: { settings: SiteSettings }) {
   const words = about.title.trim().split(/\s+/);
   const last = words.length > 1 ? words.pop() : undefined;
   return (
-    <section id="sobre-mi" className="band">
+    <section id="sobre-mi" data-bg="ink" className="band">
       <Reveal className="container-site grid items-center gap-[clamp(28px,5vw,72px)] md:grid-cols-[0.9fr_1.1fr]">
         <div className="reveal-photo overflow-hidden rounded-[20px]">
           <Photo

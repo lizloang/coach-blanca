@@ -17,7 +17,7 @@ export function Zones({
   const onlineOnly = items.filter((m) => !m.inPerson);
   const link = "underline decoration-[#555] underline-offset-4 hover:text-brand hover:decoration-brand";
   return (
-    <section id="zonas" className="band bg-graphite">
+    <section id="zonas" data-bg="graphite" className="band bg-graphite">
       <div className="container-site">
         <h2 className="h-section">
           {current ? "También atiendo en" : section.title}{" "}

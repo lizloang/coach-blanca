@@ -102,3 +102,60 @@
     translate: 0 16px;
   }
 }
+
+/* Page background that fades between section colors on scroll (ScrollBackground.tsx).
+   The background fades over 0.6s; text colors switch in one step 0.3s later
+   (data-page-fg), when the background is halfway, so text never sits on a
+   background without contrast. Without JS or with reduced motion, sections
+   keep their own solid backgrounds. */
+:root {
+  --page-bg: var(--color-ink);
+  --page-fg: #fff;
+  --page-muted: var(--color-soft);
+}
+[data-bg="paper"] {
+  --page-muted: #444;
+}
+.text-page-muted {
+  color: var(--page-muted);
+}
+html[data-page-bg="graphite"] {
+  --page-bg: var(--color-graphite);
+}
+html[data-page-bg="paper"] {
+  --page-bg: var(--color-paper);
+}
+html[data-page-fg="paper"] {
+  --page-fg: var(--color-ink);
+  --page-muted: #444;
+}
+html[data-scroll-bg] body {
+  background-color: var(--page-bg);
+  color: var(--page-fg);
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The hero keeps its own black: its photo fades into it. */
+html[data-scroll-bg] section[data-bg]:not([data-bg-solid]) {
+  background-color: transparent;
+  color: inherit;
+  --page-muted: inherit;
+}
+/* While the page is light, dark sections peeking in keep readable text. */
+html[data-scroll-bg][data-page-fg="paper"]
+  section[data-bg]:not([data-bg="paper"], [data-bg-solid])
+  .text-white {
+  color: inherit;
+}
+html[data-scroll-bg][data-page-fg="paper"]
+  section[data-bg]:not([data-bg="paper"], [data-bg-solid])
+  :is(.text-soft, .lead) {
+  color: #555;
+}
+html[data-scroll-bg][data-page-fg="paper"]
+  section[data-bg]:not([data-bg="paper"], [data-bg-solid])
+  .text-brand {
+  color: #8a6d00;
+}
+html[data-scroll-bg] section[data-bg-solid] {
+  background-color: var(--color-ink);
+}
