@@ -81,8 +81,7 @@ Conecta el repo en Netlify; detecta Next.js y aplica su adaptador. `netlify.toml
 
 ## Pendiente con la clienta
 
-- Número real de WhatsApp (hoy es de ejemplo; mientras lo sea, no se publica como teléfono en el schema).
-- Fotos (portada, Sobre mí, galería) y testimonios con permiso.
+- Fotos (Sobre mí, galería) y testimonios con permiso.
 - Confirmar en qué municipios entrena en persona y cómo contar lo de hipertensión y diabetes.
 - Certificaciones.
 
